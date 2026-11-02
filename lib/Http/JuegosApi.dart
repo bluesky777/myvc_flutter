@@ -103,10 +103,10 @@ const List<Juego3D> juegos3D = [
     id: 'destello',
     emoji: '✨',
     titulo: 'Destello',
-    materia: 'En pruebas · un jugador',
+    materia: 'Aventura épica · multijugador',
     color: Color(0xFF5B3FD6),
-    texto: 'Aventura en primera persona: responde bien y gana poder. Todavía '
-        'en construcción, y por ahora sin sonido.',
+    texto: 'Entra al castillo en primera persona y enfrenta a los guardianes y '
+        'al titán alado: cada respuesta correcta te da más poder.',
     url: 'https://destello.pages.dev/',
   ),
 ];

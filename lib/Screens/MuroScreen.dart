@@ -9,6 +9,7 @@ import 'package:myvc_flutter/Screens/TarjetonScreen.dart';
 import 'package:myvc_flutter/Utils/HorarioDeHoy.dart';
 import 'package:myvc_flutter/Utils/VotacionPendiente.dart';
 import 'package:myvc_flutter/Widgets/HojaHoySeVota.dart';
+import 'package:myvc_flutter/Widgets/TarjetaDePendientes.dart';
 import 'package:myvc_flutter/Widgets/TarjetaDePrematricula.dart';
 import 'package:myvc_flutter/Widgets/TarjetaDeVotacion.dart';
 import 'package:myvc_flutter/Widgets/Publicacion.dart';
@@ -174,9 +175,12 @@ class _MuroScreenState extends State<MuroScreen> {
     final laVotacion = TarjetaDeVotacion.siToca(alVotar: _abrirElTarjeton);
     final acceso = _buildAccesoANotas();
     final prematricula = _buildPrematricula();
+    // Lo que le falta al alumno, o a cada hijo del acudiente (bib/pendientes).
+    final pendientes = TarjetaDePendientes.siToca();
 
     final encabezados = <Widget>[
       if (laVotacion != null) laVotacion,
+      if (pendientes != null) pendientes,
       if (prematricula != null) prematricula,
       if (acceso != null) acceso,
     ];
