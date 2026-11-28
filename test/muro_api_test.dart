@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
+import 'package:myvc_flutter/Controllers/LoginController.dart';
 import 'package:myvc_flutter/Http/MuroApi.dart';
 import 'package:myvc_flutter/Http/AuthService.dart';
 import 'package:myvc_flutter/Http/Server.dart';
@@ -44,6 +45,25 @@ class ServidorQueCuenta extends Server {
             ],
           }),
       codigo,
+    );
+  }
+}
+
+/// Contesta según la dirección; lo que no conoce, 404.
+class ServidorPorRuta extends Server {
+  ServidorPorRuta(this.cuerpos, {this.codigos = const {}});
+
+  final Map<String, Map<String, dynamic>> cuerpos;
+  final Map<String, int> codigos;
+  final List<String> direcciones = [];
+
+  @override
+  Future get(String direccion) async {
+    direcciones.add(direccion);
+    final cuerpo = cuerpos[direccion];
+    return http.Response(
+      jsonEncode(cuerpo ?? {'message': 'no'}),
+      codigos[direccion] ?? (cuerpo == null ? 404 : 200),
     );
   }
 }
@@ -241,14 +261,85 @@ void main() {
       expect(servidor.direcciones, ['/muro/app']);
     });
 
-    test('la familia y el alumno siguen en to-me: muro/app no trae la '
-        'prematrícula', () async {
-      for (final tipo in ['Acudiente', 'Alumno', 'Usuario']) {
+    test('la campaña abierta se lee del contexto de la sesión', () {
+      LoginController.tomarUsuarioDe(
+          {'user_id': 9, 'tipo': 'Acudiente', 'prematr_antiguos': 1});
+      expect(AuthService.user.prematrAntiguos, isTrue);
+      LoginController.tomarUsuarioDe({'user_id': 9, 'tipo': 'Acudiente'});
+      expect(AuthService.user.prematrAntiguos, isFalse);
+    });
+
+    test('el alumno y el Usuario siguen en to-me', () async {
+      for (final tipo in ['Alumno', 'Usuario']) {
         AuthService.user.tipo = tipo;
         final servidor = ServidorQueCuenta();
         await traerMuro(servidor, refrescar: true);
         expect(servidor.direcciones, ['/ChangesAsked/to-me'], reason: tipo);
       }
+    });
+
+    test('la familia con la campaña cerrada: muro/app y ninguna petición más',
+        () async {
+      AuthService.user.tipo = 'Acudiente';
+      AuthService.user.prematrAntiguos = false;
+      final servidor = ServidorQueCuenta();
+      final muro = await traerMuro(servidor, refrescar: true);
+
+      expect(servidor.direcciones, ['/muro/app']);
+      expect(muro.prematricula, isNull);
+      expect(muro.acudidos.single.alumnoId, 31);
+    });
+
+    test('la familia con la campaña abierta: la tarjeta sale de su ruta',
+        () async {
+      AuthService.user.tipo = 'Acudiente';
+      AuthService.user.prematrAntiguos = true;
+      final servidor = ServidorPorRuta({
+        '/muro/app': {
+          'publicaciones': [],
+          'alumnos': [
+            {'alumno_id': 31, 'nombres': 'Dámaris', 'nombre_grupo': '7A'},
+          ],
+        },
+        // La forma exacta de 8myvc dcea523b (docs/backend-pendiente.md §10).
+        '/prematricula/familia': {
+          'grados_sig': [
+            {'id': 41, 'nombre': 'Octavo A', 'abrev': '8A'},
+          ],
+          'alumnos': [
+            {
+              'alumno_id': 31,
+              'nombres': 'Dámaris',
+              'apellidos': 'Gómez',
+              'nombre_grupo': 'Séptimo A',
+              'grupo_abrev': '7A',
+              'foto_nombre': null,
+              'prematricula': {'estado': 'PREA', 'nombre_grupo': 'Octavo A'},
+              'falta_pago_renovacion': false,
+            },
+          ],
+        },
+      });
+      final muro = await traerMuro(servidor, refrescar: true);
+
+      expect(servidor.direcciones.toSet(),
+          {'/muro/app', '/prematricula/familia'});
+      expect(muro.prematricula!.grupos.single.nombre, 'Octavo A');
+      expect(muro.prematricula!.hijos.single.comoQuedo, 'Prematriculado en');
+      expect(muro.prematricula!.hijos.single.grupoSiguiente, 'Octavo A');
+    });
+
+    test('si la cerraron después de entrar (403), sin tarjeta y con muro',
+        () async {
+      AuthService.user.tipo = 'Acudiente';
+      AuthService.user.prematrAntiguos = true;
+      final servidor = ServidorPorRuta({
+        '/muro/app': {'publicaciones': [], 'alumnos': []},
+      }, codigos: {'/prematricula/familia': 403});
+      final muro = await traerMuro(servidor, refrescar: true);
+
+      expect(muro.prematricula, isNull);
+      expect(muro.publicaciones, isEmpty);
     });
 
     test('la respuesta nueva se lee con el mismo lector, clave por clave',

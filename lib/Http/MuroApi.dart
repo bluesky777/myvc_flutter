@@ -89,6 +89,38 @@ class AcudidoModel {
   }
 }
 
+/// De dónde sale el muro de quien entró: `muro/app` para el docente y la
+/// familia.
+///
+/// Por el **tipo** y no por el rol, como decide el servidor: las dos rutas
+/// arman la respuesta según `users.tipo`. El alumno sigue en `to-me`: su rama
+/// trae `alumnos` y Mi matrícula y Mi asistencia lo leen; no se ha medido
+/// que `muro/app` le dé lo mismo. Ver [Interruptores.muroApp].
+String rutaDelMuro() {
+  final tipo = AuthService.user.tipo;
+  return Interruptores.muroApp && (tipo == 'Profesor' || tipo == 'Acudiente')
+      ? '/muro/app'
+      : '/ChangesAsked/to-me';
+}
+
+/// La prematrícula de la familia, por su ruta: `GET prematricula/familia`
+/// (8myvc dcea523b, contrato en `docs/backend-pendiente.md` §10).
+///
+/// **Sólo se pide con la campaña abierta** —`prematr_antiguos` del contexto de
+/// la sesión—: el resto del año no cuesta ninguna petición. Un 403 es que la
+/// cerraron después de entrar, y cualquier fallo deja la tarjeta sin salir:
+/// nunca tumba el muro, que es lo que la familia vino a ver.
+Future<PrematriculaDeLaFamilia?> _traerPrematricula(Server server) async {
+  try {
+    final res = await server.get('/prematricula/familia');
+    if (res.statusCode != 200) return null;
+    final cuerpo = jsonDecode(res.body);
+    return cuerpo is Map ? leerPrematricula(cuerpo) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
 /// Trae el muro del colegio.
 ///
 /// Sale de `GET ChangesAsked/to-me`, que es de donde lo saca también el panel
@@ -101,8 +133,8 @@ class AcudidoModel {
 /// diecisiete. Trae las claves del muro con los mismos nombres y sin el
 /// calendario, así que cambiar de uno a otro **no toca ni una línea de lo que
 /// se lee aquí abajo**: sólo la dirección ([rutaDelMuro]). Desde el 28 nov
-/// 2026 lo usa el docente; la familia y el alumno siguen en `to-me` porque
-/// `muro/app` no trae la prematrícula.
+/// 2026 lo usan el docente y la familia; la prematrícula de la familia va por
+/// su propia ruta ([_traerPrematricula]).
 ///
 /// Ver [docs/backend-pendiente.md](../../docs/backend-pendiente.md) §5.
 ///
@@ -111,23 +143,22 @@ class AcudidoModel {
 /// piden el muro solo para saber qué acudidos hay —Mis notas, Mi disciplina y
 /// Mi asistencia—. La pantalla del muro pide `refrescar: true` siempre: es la
 /// que enseña las publicaciones y no puede enseñarlas viejas.
-/// De dónde sale el muro de quien entró: `muro/app` sólo para el docente.
-///
-/// Por el **tipo** y no por el rol, como decide el servidor: las dos rutas
-/// arman la respuesta según `users.tipo`. Ver [Interruptores.muroApp], donde
-/// está por qué la familia y el alumno siguen en `to-me`.
-String rutaDelMuro() =>
-    Interruptores.muroApp && AuthService.user.tipo == 'Profesor'
-        ? '/muro/app'
-        : '/ChangesAsked/to-me';
-
 Future<MuroCargado> traerMuro(Server server, {bool refrescar = false}) async {
   if (!refrescar) {
     final guardado = MuroEnMemoria.instancia.vigente();
     if (guardado != null) return guardado;
   }
 
-  final res = await server.get(rutaDelMuro());
+  final ruta = rutaDelMuro();
+  // La prematrícula, a la vez que el muro y no detrás: sólo cuando el muro ya
+  // no la trae (`muro/app`), sólo a la familia y sólo con la campaña abierta.
+  final prematriculaAparte = ruta == '/muro/app' &&
+          AuthService.user.tipo == 'Acudiente' &&
+          AuthService.user.prematrAntiguos
+      ? _traerPrematricula(server)
+      : null;
+
+  final res = await server.get(ruta);
 
   // El token dejó de valer —le cambiaron la clave, le desactivaron la cuenta—.
   // Se tira el sello de la comprobación para que el próximo arranque sí le
@@ -173,7 +204,9 @@ Future<MuroCargado> traerMuro(Server server, {bool refrescar = false}) async {
     // backend llaman a `Ausencia::deAlumnoYear`, o sea que es exactamente la
     // misma forma leída en dos sitios.
     asistenciaPropia: asistenciaPorPeriodo(cuerpo['ausencias_periodo']),
-    prematricula: leerPrematricula(cuerpo),
+    prematricula: prematriculaAparte != null
+        ? await prematriculaAparte
+        : leerPrematricula(cuerpo),
   );
 
   // Solo se guarda lo que costó una petición. La respuesta que no se entiende

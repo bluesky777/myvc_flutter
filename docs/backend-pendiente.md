@@ -1482,6 +1482,86 @@ despliegue.
 
 ---
 
+## 10. `GET prematricula/familia` — la prematrícula fuera de `to-me` — HECHA (8myvc dcea523b), sin desplegar
+
+> **28 nov 2026:** escrita en 8myvc `dcea523b` con `tests/Contrato/PrematriculaFamiliaTest.php`
+> (9/9, compara cada valor con `to-me`). `prematr_antiguos` viaja en `POST login`, y la
+> ruta lo relee de `years` en cada petición. **La app que la usa no puede salir antes
+> del despliegue** en los diecisiete.
+
+**Para qué.** Es lo único que retiene a la familia en `ChangesAsked/to-me`. Sin
+esto ni la app ni la portada web pueden pasar a `muro/app`, y `to-me` no se puede
+retirar. Orden de Joseth: **primero la seguridad, luego el rendimiento**.
+
+- **Seguridad:** `to-me` le manda a la familia, en cada apertura, comportamiento,
+  situaciones, uniformes y libro de cada hijo que **la app** no pinta; al
+  docente, su historial de sesiones e intentos fallidos. Son datos propios, no
+  una fuga, pero viajan y se quedan en el teléfono sin uso. Una ruta estrecha,
+  con su propia autorización, deja de mandarlos.
+- **Ojo, la web sí los pinta** (myvc-front-6e, 28 nov): «Cómo vas»
+  (`estado-del-alumno`) lee comportamiento, situaciones, libro, uniformes y
+  deuda de cada hijo, y del alumno en la raíz. `muro/app` no los trae, así que
+  la portada web **no** puede pasar entera a `muro/app` sin decidir antes de
+  dónde salen esos paneles. La decisión es de Joseth; la app no depende de ella.
+- **Rendimiento:** el cliente la pide **sólo** si la campaña está abierta, así que
+  el resto del año cuesta cero; `muro/app` sigue igual de ligero en el pico que
+  fabrica un push.
+
+### El contrato
+
+`GET prematricula/familia`, `auth.token`.
+
+- **Quién:** `users.tipo = 'Acudiente'`. Cualquier otro tipo → **403**.
+- **Cuándo:** `years.prematr_antiguos = 1` en el año del token. Cerrada → **403**
+  con mensaje (los clientes no deberían pedirla; si la piden, que no salga nada).
+- **De quién:** sólo los hijos por `parentescos` (`acudiente_id = persona_id`,
+  sin borrar), con matrícula `ASIS|MATR|PREM` en el año del token — la misma
+  lista que `MuroController::acudidos`.
+- **Respuesta** (mismos nombres que hoy en `to-me`, para que los lectores de la
+  app —`leerPrematricula`— y de la web —`prematricula-familia.ts`— no cambien):
+
+```json
+{
+  "grados_sig": [ { "id": 41, "nombre": "Cuarto A", "abrev": "4A" } ],
+  "alumnos": [
+    {
+      "alumno_id": 31, "nombres": "Ana", "apellidos": "Gómez",
+      "nombre_grupo": "Octavo A", "grupo_abrev": "8A", "foto_nombre": "user_2/x.jpg",
+      "prematricula": { "estado": "PREA", "nombre_grupo": "Cuarto A" },
+      "falta_pago_renovacion": false
+    }
+  ]
+}
+```
+
+  - `prematricula` siempre presente: `{"estado": null}` si no hay matrícula en el
+    año siguiente (como hoy, `ChangeAskedController.php` rama Acudiente).
+  - `grados_sig`: sólo `id`, `nombre`, `abrev`. Hoy viajan además `titular_id`,
+    `grado_id`, `year_id`, `created_at`… que nadie lee.
+  - De la fila del hijo, **nada más** que lo de arriba: hoy la consulta de la
+    prematrícula trae `user_id`, `no_matricula`, `sexo`, `matricula_id`, que la
+    tarjeta no usa.
+  - `falta_pago_renovacion`: la misma regla de hoy (`prematr_antiguos_exige_pago`
+    y sin orden `PAGADA|APROBADA|MATRICULADA` en `ordenes_inscripcion`).
+- **Cómo sabe el cliente que está abierta:** por `prematr_antiguos` en el contexto
+  de la sesión (`ContextoDeUsuario` lo selecciona). **Confirmar** que viaja en la
+  respuesta de `POST login` y en lo que relee la web; si no, añadirlo ahí y no
+  en otra ruta.
+
+### Lo que viene detrás (no es del backend)
+
+1. App: la familia a `muro/app` y la tarjeta a esta ruta (`rutaDelMuro` en
+   `lib/Http/MuroApi.dart`). La rama del docente ya está hecha (2122810, sin
+   subir hasta que esté todo).
+2. Web (myvc_front): la portada de la familia igual.
+3. El personal de la web no usa `to-me` sólo para contar pedidos: de ahí salen
+   también el muro de publicaciones (`publicaciones/muro.ts`), «Clases de hoy»,
+   la bandeja de peticiones y `alumnos-por-grupo` (myvc-front-6e, 28 nov). Lo
+   mide y lo pide myvc-front-6e. Retirar `to-me` espera a eso y a subir la
+   versión mínima de la app.
+
+---
+
 ## Cómo arrancar la sesión que hace esto
 
 Se trabaja **desde dentro del backend** —`cd ~/DESARROLLOS/8myvc && claude`—, no

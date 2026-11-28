@@ -25,6 +25,10 @@ class UserAutenticado {
   /// de la que cuelga la cuenta, no por sus roles.
   String? tipo;
 
+  /// Si el colegio abrió la prematrícula de antiguos (`years.prematr_antiguos`
+  /// del contexto de la sesión). Decide si se pide `prematricula/familia`.
+  bool prematrAntiguos = false;
+
   String username;
   String? nombres;
   String sexo;

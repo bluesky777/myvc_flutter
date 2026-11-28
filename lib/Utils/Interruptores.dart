@@ -140,15 +140,16 @@ class Interruptores {
   /// lee [traerMuro]: cambia la dirección y nada más. Cada rol recibe lo que ya
   /// recibía, ni una clave de más — y ninguno recibe `eventos`.
   ///
-  /// **Encendido el 28 nov 2026, sólo para el docente** (ver [rutaDelMuro]).
-  /// `muro/app` (8myvc 997945ee) está en los diecisiete desde 21629bfd, y la
-  /// rama del docente de `to-me` se volvió cara el 23 nov (b44df464: calcula
-  /// el avance de todas las asignaturas del año en cada apertura).
+  /// **Encendido el 28 nov 2026 para el docente y la familia** (ver
+  /// [rutaDelMuro]). `muro/app` (8myvc 997945ee) está en los diecisiete desde
+  /// 21629bfd, y la rama del docente de `to-me` se volvió cara el 23 nov
+  /// (b44df464: calcula el avance de todas las asignaturas del año en cada
+  /// apertura).
   ///
-  /// **A la familia y al alumno no se les cambia**: `muro/app` no trae la
-  /// prematrícula —`grados_sig`, `prematricula`, `falta_pago_renovacion`—, que
-  /// [leerPrematricula] lee de `to-me`. Con el interruptor para ellos, la
-  /// tarjeta de prematrícula desaparecería sin aviso.
+  /// La familia necesita además `prematricula/familia` (8myvc dcea523b), porque
+  /// `muro/app` no trae la prematrícula. **Esta versión no puede salir antes
+  /// de que esa ruta esté desplegada**: con la campaña abierta, la tarjeta no
+  /// saldría. El alumno sigue en `to-me`.
   ///
   /// Ver `docs/backend-pendiente.md` §5.
   static const bool muroApp = true;
