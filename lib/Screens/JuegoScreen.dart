@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:myvc_flutter/Http/AuthService.dart';
+import 'package:myvc_flutter/Http/CredencialDeImagen.dart';
 import 'package:myvc_flutter/Http/JuegosApi.dart';
 import 'package:myvc_flutter/Http/Server.dart';
 import 'package:myvc_flutter/Http/UsuariosApi.dart';
@@ -66,6 +67,32 @@ class _JuegoScreenState extends State<JuegoScreen> {
         },
       ));
 
+    _web = web;
+    _cargar(web);
+  }
+
+  /// Las fotos que el juego pinta —`foto`, `docente_foto`— vienen de
+  /// `images/perfil`, que exige credencial desde el 28 nov 2026. Dentro de la
+  /// WebView no hay cabeceras que poner a mano: viaja en la cookie `myvc_img`,
+  /// como en las páginas web, puesta antes de cargar.
+  Future<void> _cargar(WebViewController web) async {
+    await CredencialDeImagen.instancia.asegurar();
+    final credencial = CredencialDeImagen.instancia.valor;
+    final imagenes = Uri.tryParse(Server.urlImages);
+    if (credencial != null && imagenes != null && imagenes.host.isNotEmpty) {
+      try {
+        await WebViewCookieManager().setCookie(WebViewCookie(
+          name: 'myvc_img',
+          value: credencial,
+          domain: imagenes.host,
+          path: imagenes.path.isEmpty ? '/' : imagenes.path,
+        ));
+      } catch (err) {
+        debugPrint('No se pudo poner la cookie de las imágenes: $err');
+      }
+    }
+    if (!mounted) return;
+
     final url = widget.juego.url;
     if (url != null) {
       web.loadRequest(Uri.parse(url));
@@ -82,7 +109,6 @@ class _JuegoScreenState extends State<JuegoScreen> {
           baseUrl: '${Server.urlServer}/up2/juegos3d/',
         );
     }
-    _web = web;
   }
 
   @override

@@ -1,8 +1,7 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:myvc_flutter/Http/Server.dart';
 import 'package:myvc_flutter/Utils/ContextoAcademico.dart';
+import 'package:myvc_flutter/Widgets/ImagenDelColegio.dart';
 
 /// El logo del colegio, del tamaño que cabe en la barra de arriba.
 ///
@@ -50,28 +49,13 @@ class LogoDelColegio extends StatelessWidget {
   /// **Mientras carga y si falla, nada.** Es un adorno de la barra: un icono
   /// roto donde va el logo del colegio se ve peor que no tener logo.
   Widget _imagen(String url) {
-    if (kIsWeb) {
-      return Image.network(
-        url,
-        width: lado,
-        height: lado,
-        fit: BoxFit.contain,
-        webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
-        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-        loadingBuilder: (context, hijo, progreso) =>
-            progreso == null ? hijo : const SizedBox.shrink(),
-      );
-    }
-
-    return CachedNetworkImage(
-      imageUrl: url,
+    return ImagenDelColegio(
+      url,
       width: lado,
       height: lado,
       // `contain` y no `cover`: un logo recortado por los bordes deja de ser el
       // logo. Se prefiere que sobre fondo a que falte escudo.
       fit: BoxFit.contain,
-      placeholder: (_, __) => const SizedBox.shrink(),
-      errorWidget: (_, __, ___) => const SizedBox.shrink(),
     );
   }
 }

@@ -1,10 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:myvc_flutter/Http/Server.dart';
 import 'package:myvc_flutter/Models/PublicacionModel.dart';
 import 'package:myvc_flutter/Utils/FechaServidor.dart';
 import 'package:myvc_flutter/Widgets/AvatarPersona.dart';
+import 'package:myvc_flutter/Widgets/ImagenDelColegio.dart';
 import 'package:myvc_flutter/constantes.dart';
 
 /// Una publicación del muro.
@@ -92,33 +91,17 @@ class Publicacion extends StatelessWidget {
   Widget _imagen() {
     final url = Server.urlFoto(publicacion.imagenNombre);
 
-    if (kIsWeb) {
-      return Image.network(
-        url,
-        fit: BoxFit.fitWidth,
-        width: double.infinity,
-        // Las fotos no las sirve Laravel: las saca el servidor web del disco, y
-        // ahí no pasan por el middleware que pone `Access-Control-Allow-Origin`.
-        // O sea que en cuanto la app se sirve desde un dominio distinto al del
-        // colegio —app.micolevirtual.com pidiendo a lalvirtual.edu.co— el
-        // navegador bloquea el fetch de bytes aunque el servidor responda 200, y
-        // el muro enseñaba «No se pudo cargar la imagen» en todas las
-        // publicaciones. Con fallback se reintenta con una etiqueta <img>, que
-        // no está sujeta a esa regla. Se pierde poder aplicarle filtros, que
-        // aquí no se usan.
-        webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
-        errorBuilder: (_, __, ___) => _noSePudo(),
-        loadingBuilder: (context, hijo, progreso) =>
-            progreso == null ? hijo : _cargando(),
-      );
-    }
-
-    return CachedNetworkImage(
-      imageUrl: url,
+    // En web sale con `webHtmlElementStrategy.fallback`: las imágenes no las
+    // sirve Laravel y no llevan `Access-Control-Allow-Origin`, así que desde un
+    // dominio distinto al del colegio el fetch de bytes se bloquea y el muro
+    // enseñaba «No se pudo cargar la imagen» en todas las publicaciones. Una
+    // etiqueta <img> no está sujeta a esa regla.
+    return ImagenDelColegio(
+      url,
       fit: BoxFit.fitWidth,
       width: double.infinity,
-      placeholder: (_, __) => _cargando(),
-      errorWidget: (_, __, ___) => _noSePudo(),
+      cargando: (_) => _cargando(),
+      error: (_) => _noSePudo(),
     );
   }
 

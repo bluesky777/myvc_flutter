@@ -8,6 +8,7 @@ import 'package:myvc_flutter/Utils/ElegirParaActividad.dart';
 import 'package:myvc_flutter/Utils/EstiloActividades.dart';
 import 'package:myvc_flutter/Utils/RecorridoActividad.dart';
 import 'package:myvc_flutter/Widgets/CampoDePregunta.dart';
+import 'package:myvc_flutter/Widgets/ImagenDelColegio.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Entregar una tarea: foto, archivo, enlace y texto, lo que la tarea pida.
@@ -371,13 +372,16 @@ class _EntregarTareaScreenState extends State<EntregarTareaScreen> {
           CircleAvatar(
             radius: 12,
             backgroundColor: const Color(0xFF8A5A3C),
-            foregroundImage:
-                c.fotoUrl == null ? null : NetworkImage(c.fotoUrl!),
-            child: Text(c.iniciales,
-                style: const TextStyle(
-                    fontSize: 9.5,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white)),
+            child: c.fotoUrl == null
+                ? _iniciales(c)
+                : ClipOval(
+                    child: ImagenDelColegio(c.fotoUrl!,
+                        width: 24,
+                        height: 24,
+                        fit: BoxFit.cover,
+                        cargando: (_) => _iniciales(c),
+                        error: (_) => _iniciales(c)),
+                  ),
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -389,6 +393,10 @@ class _EntregarTareaScreenState extends State<EntregarTareaScreen> {
       ),
     );
   }
+
+  static Widget _iniciales(PersonaCorta c) => Text(c.iniciales,
+      style: const TextStyle(
+          fontSize: 9.5, fontWeight: FontWeight.w700, color: Colors.white));
 
   Widget _instrucciones(ActParaResponder act) {
     return Container(

@@ -9,6 +9,7 @@ import 'package:myvc_flutter/Menu/PantallaConMenu.dart';
 import 'package:myvc_flutter/Utils/Analitica.dart';
 import 'package:myvc_flutter/Utils/Interruptores.dart';
 import 'package:myvc_flutter/Widgets/AvatarPersona.dart';
+import 'package:myvc_flutter/Widgets/ImagenDelColegio.dart';
 import 'package:myvc_flutter/Widgets/PizarraDeFirma.dart';
 
 /// La cuenta de quien entró: su foto, su contraseña y, si es titular, la firma
@@ -519,8 +520,8 @@ class _MiPerfilScreenState extends State<MiPerfilScreen> {
   }
 }
 
-/// Una firma tal como la sirve el servidor: estática en `images/perfil`, sin
-/// token. Sobre blanco, que es como se imprime.
+/// Una firma tal como la sirve el servidor: estática en `images/perfil`, con la
+/// credencial de las imágenes. Sobre blanco, que es como se imprime.
 class _ImagenDeFirma extends StatelessWidget {
   final String nombre;
 
@@ -538,10 +539,10 @@ class _ImagenDeFirma extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: Colors.grey.shade300),
       ),
-      child: Image.network(
+      child: ImagenDelColegio(
         Server.urlFoto(nombre),
         fit: BoxFit.contain,
-        errorBuilder: (_, __, ___) => const Center(
+        error: (_) => const Center(
           child: Text('No se pudo cargar la imagen.',
               style: TextStyle(fontSize: 12, color: Colors.black45)),
         ),

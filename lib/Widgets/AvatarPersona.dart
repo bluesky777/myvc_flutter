@@ -1,7 +1,6 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:myvc_flutter/Http/Server.dart';
+import 'package:myvc_flutter/Widgets/ImagenDelColegio.dart';
 import 'package:myvc_flutter/constantes.dart';
 
 /// La foto de un alumno o de un docente, redonda.
@@ -62,29 +61,15 @@ class AvatarPersona extends StatelessWidget {
   ///   iniciales. Cambiarlo en web sería arreglar una caché que ya funciona
   ///   rompiendo las fotos de un despliegue que sí se usa.
   Widget _foto(String url, double lado) {
-    if (kIsWeb) {
-      return Image.network(
-        url,
-        width: lado,
-        height: lado,
-        fit: BoxFit.cover,
-        webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
-        errorBuilder: (_, __, ___) => _iniciales(),
-        loadingBuilder: (context, hijo, progreso) =>
-            progreso == null ? hijo : _iniciales(),
-      );
-    }
-
-    return CachedNetworkImage(
-      imageUrl: url,
+    return ImagenDelColegio(
+      url,
       width: lado,
       height: lado,
       fit: BoxFit.cover,
-      // Lo mismo que hacían `errorBuilder` y `loadingBuilder`: nunca un hueco
-      // ni una rueda girando dentro de un círculo de 40 px, siempre las
-      // iniciales. Es lo que promete el docblock de la clase.
-      placeholder: (_, __) => _iniciales(),
-      errorWidget: (_, __, ___) => _iniciales(),
+      // Nunca un hueco ni una rueda girando dentro de un círculo de 40 px,
+      // siempre las iniciales. Es lo que promete el docblock de la clase.
+      cargando: (_) => _iniciales(),
+      error: (_) => _iniciales(),
     );
   }
 

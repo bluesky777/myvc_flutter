@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:myvc_flutter/Http/AuthService.dart';
+import 'package:myvc_flutter/Http/CredencialDeImagen.dart';
 import 'package:myvc_flutter/Utils/Analitica.dart';
 import 'package:myvc_flutter/Utils/Avisos.dart';
 import 'package:myvc_flutter/Http/Server.dart';
@@ -77,6 +78,9 @@ class LoginController implements LoginBaseController {
 
     AuthService.setToken('$token');
     var res = await server.login();
+    // Las fotos, logos y firmas la exigen desde el 28 nov 2026. Antes de entrar,
+    // para que la primera pantalla no salga con iniciales. Nunca lanza.
+    await CredencialDeImagen.instancia.asegurar();
 
     // La respuesta de /login trae el contexto del usuario y antes se
     // descartaba, así que la app nunca supo con qué cuenta estaba abierta.
@@ -193,6 +197,8 @@ class LoginController implements LoginBaseController {
     final vale = await _tokenSigueValiendo();
     if (vale) {
       _contarSesion();
+      // Sin esperarla: las imágenes se repintan solas cuando llega.
+      unawaited(CredencialDeImagen.instancia.asegurar());
       // Repasar las suscripciones en cada arranque, pero **sin forzar** la
       // petición del catálogo: se trae como mucho una vez por semana. Ver
       // AvisosGuardados.cadaCuanto.

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:myvc_flutter/Models/ActividadModel.dart';
 import 'package:myvc_flutter/Utils/EstiloActividades.dart';
 import 'package:myvc_flutter/Utils/FechaServidor.dart';
+import 'package:myvc_flutter/Widgets/ImagenDelColegio.dart';
 import 'package:myvc_flutter/Widgets/RetoInteractivo.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -143,10 +144,10 @@ class _CampoDePreguntaState extends State<CampoDePregunta> {
         padding: const EdgeInsets.only(top: 14),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(16),
-          child: Image.network(
+          child: ImagenDelColegio(
             p.imagenUrl!,
             fit: BoxFit.contain,
-            errorBuilder: (_, __, ___) => const SizedBox(
+            error: (_) => const SizedBox(
               height: 60,
               child: Center(child: Text('No se pudo cargar la imagen.')),
             ),
@@ -458,9 +459,9 @@ class _CampoDePreguntaState extends State<CampoDePregunta> {
                   Expanded(
                     child: o.imagenUrl == null
                         ? const Icon(Icons.image_not_supported_outlined)
-                        : Image.network(o.imagenUrl!,
+                        : ImagenDelColegio(o.imagenUrl!,
                             fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) =>
+                            error: (_) =>
                                 const Icon(Icons.image_not_supported_outlined)),
                   ),
                   Padding(
