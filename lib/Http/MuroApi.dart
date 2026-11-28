@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:myvc_flutter/Http/AuthService.dart';
 import 'package:myvc_flutter/Http/PrematriculaApi.dart';
 import 'package:myvc_flutter/Http/Server.dart';
 import 'package:myvc_flutter/Http/UnidadesApi.dart';
@@ -96,16 +97,12 @@ class AcudidoModel {
 /// solicitudes de cambio, nada de lo cual mira esta app. Se usó porque no había
 /// otro —`publicaciones/ultimas` es el de la pantalla de login, sin sesión—.
 ///
-/// **Ya hay otro**: `GET muro/app`, escrito el 19 sep 2026 y **sin fundir**.
-/// Trae las mismas cinco claves con los mismos nombres y sin el calendario, que
-/// es el 99 % de lo que se manda y el 0 % de lo que esta app lee. Por eso
-/// cambiar de uno a otro **no toca ni una línea de lo que se lee aquí abajo**:
-/// sólo la dirección, detrás de [Interruptores.muroApp].
-///
-/// Y por eso el camino viejo se queda escrito y funcionando. `app/` es una
-/// copia por colegio: hasta que la ruta nueva esté en los diecisiete, encender
-/// el interruptor sería gastar un 404 por apertura antes de caer aquí, que es
-/// justo la carga que se quiere quitar.
+/// **Ya hay otro**: `GET muro/app` (8myvc 997945ee), desplegado en los
+/// diecisiete. Trae las claves del muro con los mismos nombres y sin el
+/// calendario, así que cambiar de uno a otro **no toca ni una línea de lo que
+/// se lee aquí abajo**: sólo la dirección ([rutaDelMuro]). Desde el 28 nov
+/// 2026 lo usa el docente; la familia y el alumno siguen en `to-me` porque
+/// `muro/app` no trae la prematrícula.
 ///
 /// Ver [docs/backend-pendiente.md](../../docs/backend-pendiente.md) §5.
 ///
@@ -114,15 +111,23 @@ class AcudidoModel {
 /// piden el muro solo para saber qué acudidos hay —Mis notas, Mi disciplina y
 /// Mi asistencia—. La pantalla del muro pide `refrescar: true` siempre: es la
 /// que enseña las publicaciones y no puede enseñarlas viejas.
+/// De dónde sale el muro de quien entró: `muro/app` sólo para el docente.
+///
+/// Por el **tipo** y no por el rol, como decide el servidor: las dos rutas
+/// arman la respuesta según `users.tipo`. Ver [Interruptores.muroApp], donde
+/// está por qué la familia y el alumno siguen en `to-me`.
+String rutaDelMuro() =>
+    Interruptores.muroApp && AuthService.user.tipo == 'Profesor'
+        ? '/muro/app'
+        : '/ChangesAsked/to-me';
+
 Future<MuroCargado> traerMuro(Server server, {bool refrescar = false}) async {
   if (!refrescar) {
     final guardado = MuroEnMemoria.instancia.vigente();
     if (guardado != null) return guardado;
   }
 
-  final res = await server.get(
-    Interruptores.muroApp ? '/muro/app' : '/ChangesAsked/to-me',
-  );
+  final res = await server.get(rutaDelMuro());
 
   // El token dejó de valer —le cambiaron la clave, le desactivaron la cuenta—.
   // Se tira el sello de la comprobación para que el próximo arranque sí le

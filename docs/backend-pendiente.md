@@ -451,6 +451,14 @@ y decidir a ojo — que también vale, pero es un dato de tienda y no un contrat
 
 ## 5. ⚡ URGENTE — `GET muro/app`: el muro sin el calendario del colegio
 
+> **Estado al 28 nov 2026: desplegado en los diecisiete (997945ee, dentro de
+> 21629bfd) y encendido en la app sólo para el docente** (`rutaDelMuro` en
+> `lib/Http/MuroApi.dart`). Falta para la familia y el alumno: `muro/app` no
+> trae la prematrícula (`grados_sig`, `prematricula`, `falta_pago_renovacion`
+> de cada hijo), que la app lee de `to-me`. Pedido nuevo: que `muro/app` la
+> devuelva cuando `years.prematr_antiguos` está abierto, con los mismos nombres.
+> Hasta entonces `ChangesAsked/to-me` no se puede retirar.
+
 **Es la única de esta página que tiene fecha límite, y la pone la propia app.**
 Las demás desbloquean algo. Ésta evita que el hosting compartido pague por
 mandar, en cada apertura, cien kilobytes que la app tira sin mirar.

@@ -119,10 +119,11 @@ import 'package:myvc_flutter/Utils/JsonBackend.dart';
 /// únicamente si se le pide por su matrícula. Mandarla cuando se sabe no cuesta
 /// nada y es lo que hacen los otros clientes de la familia.
 ///
-/// [periodoId] imprime un periodo que no es el activo, que es la única forma que
-/// tiene una familia de ver el boletín de un periodo cerrado: `periodos/useractive`
-/// es `auth.personal`. Sin él, el periodo activo del colegio. Tiene que ser del
-/// año del token o el servidor contesta 422.
+/// [periodoId] imprime un periodo que no es el activo. Hasta el 25 nov 2026 era
+/// la única forma que tenía una familia de ver el boletín de un periodo cerrado
+/// (`periodos/useractive` era `auth.personal`; desde 8myvc 4c743a1d es
+/// `auth.token`). Sin él, el periodo activo del colegio. Tiene que ser del año
+/// del token o el servidor contesta 422.
 ///
 /// Lanza [NotasBloqueadas] con [MotivoBloqueo.tesoreria] si el colegio retiene
 /// el boletín por deuda, y una [Exception] con el texto del servidor en lo

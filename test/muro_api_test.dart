@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:myvc_flutter/Http/MuroApi.dart';
+import 'package:myvc_flutter/Http/AuthService.dart';
 import 'package:myvc_flutter/Http/Server.dart';
 import 'package:myvc_flutter/Utils/HorarioDeHoy.dart';
 import 'package:myvc_flutter/Utils/Interruptores.dart';
@@ -229,14 +230,25 @@ void main() {
       HorarioDeHoy.instancia.limpiar();
     });
 
-    test('apagado se pide al cajón de sastre del panel', () async {
+    tearDown(AuthService.limpiar);
+
+    test('el docente lo pide a muro/app', () async {
+      AuthService.user.tipo = 'Profesor';
       final servidor = ServidorQueCuenta();
       await traerMuro(servidor, refrescar: true);
 
-      // El interruptor está apagado y así tiene que seguir mientras
-      // `muro/app` no esté desplegado en los diecisiete.
-      expect(Interruptores.muroApp, isFalse);
-      expect(servidor.direcciones, ['/ChangesAsked/to-me']);
+      expect(Interruptores.muroApp, isTrue);
+      expect(servidor.direcciones, ['/muro/app']);
+    });
+
+    test('la familia y el alumno siguen en to-me: muro/app no trae la '
+        'prematrícula', () async {
+      for (final tipo in ['Acudiente', 'Alumno', 'Usuario']) {
+        AuthService.user.tipo = tipo;
+        final servidor = ServidorQueCuenta();
+        await traerMuro(servidor, refrescar: true);
+        expect(servidor.direcciones, ['/ChangesAsked/to-me'], reason: tipo);
+      }
     });
 
     test('la respuesta nueva se lee con el mismo lector, clave por clave',
