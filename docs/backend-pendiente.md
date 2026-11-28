@@ -1562,6 +1562,40 @@ retirar. Orden de Joseth: **primero la seguridad, luego el rendimiento**.
 
 ---
 
+## 11. «Datos de mi hijo»: ver y pedir corrección — DECIDIDO el 28 nov 2026
+
+**Decisiones de Joseth (28 nov 2026):**
+
+1. Los datos personales de cada hijo **salen del panel** (`to-me`, rama Acudiente):
+   documento, `tipo_doc`, tipo de sangre, EPS, teléfono, celular, dirección,
+   barrio, estrato, religión, email, Facebook y la cuenta del hijo (`user_id`,
+   `username`, `is_superuser`, `is_active`). Viajaban en cada recarga y ninguna
+   pantalla los pintaba.
+2. El acudiente **sí puede verlos**, en una pantalla propia («Datos de mi hijo»,
+   web y app) que los pide al abrirse, **y pedir que se corrijan**. La corrección
+   es una solicitud de cambio que secretaría aprueba, como las que ya existen.
+3. La app **no** tendrá «Cómo vas» en el muro: cada dato ya tiene su pantalla.
+
+### Lo que hace falta del backend
+
+- `GET` de los datos de un hijo (p. ej. `mis-hijos/{alumno_id}/datos`):
+  `auth.token`; Acudiente sólo de sus hijos por `parentescos` (sin borrar), y el
+  Alumno sólo los suyos; cualquier otro caso → 403. Sólo los campos que se
+  enseñan, sin `created_by`, `updated_by` ni la cuenta.
+- Pedir la corrección: hoy `PUT ChangesAsked/solicitar-cambios` es
+  `auth.personal`. Abrirlo a la familia **sólo** para sus hijos (misma guarda de
+  parentesco) y sólo para los campos de esta pantalla, o hacer una ruta aparte
+  si es más seguro. Que el pedido le llegue a quien hoy aprueba los cambios de
+  alumnos.
+- Pruebas de contrato: el 403 de un acudiente pidiendo los datos de un alumno que
+  no es suyo, y el de pedir cambios de un campo fuera de la lista.
+
+### Lo que viene detrás
+
+App: pantalla en el menú de la familia. Web: la misma en app2 (myvc-front-6e).
+
+---
+
 ## Cómo arrancar la sesión que hace esto
 
 Se trabaja **desde dentro del backend** —`cd ~/DESARROLLOS/8myvc && claude`—, no
