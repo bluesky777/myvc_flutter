@@ -89,16 +89,22 @@ class AcudidoModel {
   }
 }
 
-/// De dónde sale el muro de quien entró: `muro/app` para el docente y la
-/// familia.
+/// De dónde sale el muro de quien entró: `muro/app` para el docente, la
+/// familia y el alumno.
 ///
 /// Por el **tipo** y no por el rol, como decide el servidor: las dos rutas
-/// arman la respuesta según `users.tipo`. El alumno sigue en `to-me`: su rama
-/// trae `alumnos` y Mi matrícula y Mi asistencia lo leen; no se ha medido
-/// que `muro/app` le dé lo mismo. Ver [Interruptores.muroApp].
+/// arman la respuesta según `users.tipo`. Del alumno la app sólo lee
+/// `publicaciones` y `ausencias_periodo`, que `muro/app` trae igual; «Mi
+/// proceso» usa su propio id y no la lista del muro. Para él son ~30
+/// consultas y ~110 KB menos por apertura, y es el grupo más grande cuando un
+/// aviso abre cientos de teléfonos a la vez.
+///
+/// El `Usuario` sigue en `to-me`: `muro/app` le daría las publicaciones de
+/// otro público y sin el horario que su rama lleva cuando tiene `profesor_id`.
+/// Ver [Interruptores.muroApp].
 String rutaDelMuro() {
-  final tipo = AuthService.user.tipo;
-  return Interruptores.muroApp && (tipo == 'Profesor' || tipo == 'Acudiente')
+  const porMuroApp = {'Profesor', 'Acudiente', 'Alumno'};
+  return Interruptores.muroApp && porMuroApp.contains(AuthService.user.tipo)
       ? '/muro/app'
       : '/ChangesAsked/to-me';
 }
@@ -133,7 +139,7 @@ Future<PrematriculaDeLaFamilia?> _traerPrematricula(Server server) async {
 /// diecisiete. Trae las claves del muro con los mismos nombres y sin el
 /// calendario, así que cambiar de uno a otro **no toca ni una línea de lo que
 /// se lee aquí abajo**: sólo la dirección ([rutaDelMuro]). Desde el 28 nov
-/// 2026 lo usan el docente y la familia; la prematrícula de la familia va por
+/// 2026 lo usan el docente, la familia y el alumno; la prematrícula de la familia va por
 /// su propia ruta ([_traerPrematricula]).
 ///
 /// Ver [docs/backend-pendiente.md](../../docs/backend-pendiente.md) §5.

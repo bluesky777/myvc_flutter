@@ -128,8 +128,9 @@ class Interruptores {
   /// **Lo que ahorra es peso, y el peso es casi todo calendario.** `to-me` es
   /// el cajón de sastre del panel del front web: a un acudiente le manda
   /// **108 KB** de los que la app lee unos **5**, y el 99 % es la tabla
-  /// `calendario` entera —593 filas, ninguna de 2026, sin filtro de año ni de
-  /// fecha— que **esta app no lee en ningún rol**.
+  /// `calendario` entera —593 filas, ninguna de 2026— que **esta app no lee en
+  /// ningún rol**. (Medido en septiembre; desde 8myvc 88a9814b va acotada al
+  /// año, pero sigue siendo lo más pesado de la respuesta.)
   ///
   /// Y lo que lo hace urgente no es el coste medio sino **el pico, que lo
   /// fabrica el push**: una notificación de «ya están las notas» abre cientos
@@ -140,7 +141,7 @@ class Interruptores {
   /// lee [traerMuro]: cambia la dirección y nada más. Cada rol recibe lo que ya
   /// recibía, ni una clave de más — y ninguno recibe `eventos`.
   ///
-  /// **Encendido el 28 nov 2026 para el docente y la familia** (ver
+  /// **Encendido el 28 nov 2026 para el docente, la familia y el alumno** (ver
   /// [rutaDelMuro]). `muro/app` (8myvc 997945ee) está en los diecisiete desde
   /// 21629bfd, y la rama del docente de `to-me` se volvió cara el 23 nov
   /// (b44df464: calcula el avance de todas las asignaturas del año en cada
@@ -149,7 +150,7 @@ class Interruptores {
   /// La familia necesita además `prematricula/familia` (8myvc dcea523b), porque
   /// `muro/app` no trae la prematrícula. **Esta versión no puede salir antes
   /// de que esa ruta esté desplegada**: con la campaña abierta, la tarjeta no
-  /// saldría. El alumno sigue en `to-me`.
+  /// saldría. El `Usuario` sigue en `to-me`.
   ///
   /// Ver `docs/backend-pendiente.md` §5.
   static const bool muroApp = true;

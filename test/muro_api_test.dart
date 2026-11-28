@@ -269,13 +269,28 @@ void main() {
       expect(AuthService.user.prematrAntiguos, isFalse);
     });
 
-    test('el alumno y el Usuario siguen en to-me', () async {
-      for (final tipo in ['Alumno', 'Usuario']) {
-        AuthService.user.tipo = tipo;
-        final servidor = ServidorQueCuenta();
-        await traerMuro(servidor, refrescar: true);
-        expect(servidor.direcciones, ['/ChangesAsked/to-me'], reason: tipo);
-      }
+    test('el Usuario sigue en to-me', () async {
+      AuthService.user.tipo = 'Usuario';
+      final servidor = ServidorQueCuenta();
+      await traerMuro(servidor, refrescar: true);
+      expect(servidor.direcciones, ['/ChangesAsked/to-me']);
+    });
+
+    test('el alumno por muro/app, con sus faltas en la raíz', () async {
+      AuthService.user.tipo = 'Alumno';
+      // La rama Alumno de MuroController::getApp: publicaciones y
+      // ausencias_periodo, nada más.
+      final servidor = ServidorQueCuenta(cuerpo: {
+        'publicaciones': [],
+        'ausencias_periodo': [
+          {'periodo': 1, 'ausencias': 3, 'tardanzas': 0},
+        ],
+      });
+      final muro = await traerMuro(servidor, refrescar: true);
+
+      expect(servidor.direcciones, ['/muro/app']);
+      expect(muro.asistenciaPropia, hasLength(1));
+      expect(muro.prematricula, isNull);
     });
 
     test('la familia con la campaña cerrada: muro/app y ninguna petición más',
