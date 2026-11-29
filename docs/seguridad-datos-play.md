@@ -261,3 +261,21 @@ las dos decisiones tomadas por adelantado en este documento, en el mismo envío 
 - Destello es una página externa que se abre sin ningún dato del usuario.
 - Las WebView no piden micrófono.
 
+
+## 1.4.2 (12), 29 nov 2026: lo que se cambió en el formulario
+
+Es la primera versión con «Datos de mi hijo» (`5e9dae3`): el acudiente y el alumno ven los doce
+datos personales del alumno y pueden pedir corregirlos. Se añadieron cuatro filas, enviadas a
+revisión junto con la versión:
+
+| Categoría | Tipo | Recopilado | Compartido | Obligatorio | Para qué |
+|---|---|---|---|---|---|
+| Información personal | Dirección de correo electrónico | ✔ | ✘ | **Opcional** | Funciones de la app |
+| Información personal | Dirección | ✔ | ✘ | **Opcional** | Funciones de la app |
+| Información personal | Creencias políticas y religiosas | ✔ | ✘ | **Opcional** | Funciones de la app |
+| Salud y fitness | Información sanitaria | ✔ | ✘ | **Opcional** | Funciones de la app |
+
+**Opcional** porque ver los datos no los saca del teléfono —vienen del servidor—: sólo salen
+cuando alguien pide una corrección, y eso lo decide el usuario. La religión entra por la
+pantalla, que la muestra y deja corregirla; el tipo de sangre y la EPS, por «Información
+sanitaria». La política lo dice en «Datos personales del alumno» (publicada el mismo día).
