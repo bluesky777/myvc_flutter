@@ -59,6 +59,14 @@ void gtagSet(Map<String, Object?> valores) {
   } catch (_) {}
 }
 
+/// Lo que acompaña a **todos** los eventos, también a los que gtag manda solo
+/// (session_start, user_engagement, los de la medición mejorada).
+void gtagSetGeneral(Map<String, Object?> valores) {
+  try {
+    _gtag('set'.toJS, valores.jsify());
+  } catch (_) {}
+}
+
 void gtagEvento(String nombre, Map<String, Object?> datos) {
   try {
     _gtag('event'.toJS, nombre.toJS, datos.jsify());

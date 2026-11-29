@@ -191,7 +191,7 @@ dato agregado no caduca con esa opción.
 | Apagarla | menú ▸ Privacidad, para **todos** los roles |
 | Pruebas | 7 en `analitica_test.dart` + 5 de menú, por rol |
 | Política de privacidad | ✓ reescrita |
-| Retención en la consola | ⛔ falta confirmar que está en 2 meses |
+| Retención en la consola | ✔ 2 meses, eventos y usuario, con «Borrar cuando haya actividad nueva» (Joseth, 29 nov 2026) |
 
 **El `google-services.json` va al repositorio a propósito.** No es un secreto:
 viaja dentro del APK y cualquiera lo extrae. Lo que protege una app de Firebase

@@ -5,4 +5,6 @@ void gtagApagado(String id, bool apagado) {}
 
 void gtagSet(Map<String, Object?> valores) {}
 
+void gtagSetGeneral(Map<String, Object?> valores) {}
+
 void gtagEvento(String nombre, Map<String, Object?> datos) {}

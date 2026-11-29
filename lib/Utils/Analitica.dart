@@ -192,10 +192,14 @@ class Analitica {
       // lleva el id de nadie, y así tampoco podría colarse uno en el futuro.
       final ruta = nombre.startsWith('/') ? nombre : '/$nombre';
       if (_enWeb) {
-        gtagEvento('page_view', {
+        final donde = {
           'page_title': ruta,
           'page_location': '${Uri.base.origin}/app$ruta',
-        });
+        };
+        // Fijado también para los eventos que gtag manda por su cuenta, que si
+        // no llevarían el título de la pestaña y la URL real. Lo mismo hace app2.
+        gtagSetGeneral(donde);
+        gtagEvento('page_view', donde);
       }
       return;
     }
