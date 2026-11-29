@@ -10,10 +10,9 @@ colegio** antes de subirlo: aquí se describe con fidelidad lo que la app hace,
 pero quién responde legalmente por esos datos es una decisión que no está en el
 código.
 
-> **La web (app2) — escrito y NO publicado (29 nov 2026).** Joseth eligió Google
-> Analytics también para la web. El bloque `⏸ WEB` la describe; entra en
-> `privacidad.html` **el mismo día** que se ponga el ID de medición en
-> `myvc_front/app2/src/app/core/metricas/metricas.ts`, ni antes ni después.
+> **La web (app2) — publicado el 29 nov 2026.** Joseth eligió Google Analytics
+> también para la web (ID `G-89FECCEF6L`, flujo web «MyVC web» en la propiedad de
+> `micolevirtual-mobile`). El párrafo «En la página web» entró en `privacidad.html`.
 >
 > **La analítica ya está dentro de la app** y este texto la describe: ver «Datos
 > de uso de la aplicación», que además dice cómo apagarla, porque el
@@ -139,8 +138,6 @@ aplicación sigue funcionando igual. El ajuste es **de ese dispositivo**: si
 usted usa la aplicación en el teléfono y en una tableta, tendrá que apagarlo en
 cada uno.
 
-<!-- ⏸ WEB — no publicar hasta que app2 tenga el ID de medición (ver la cabecera). -->
-
 **En la página web.** La versión web de Mi Cole Virtual —la que se abre en el
 navegador con la dirección de su colegio— recoge las mismas estadísticas de uso
 con Google Analytics, también de Google. Se registra qué pantallas se abren,
@@ -161,8 +158,6 @@ desaparece si borra las cookies del navegador. Las estadísticas se conservan
 **También puede desactivarlas en la web.** En su perfil, en **Configuración ▸
 Privacidad**, hay un interruptor para dejar de enviarlas. El ajuste es **de ese
 navegador**: si entra desde otro equipo, o desde la aplicación, se elige aparte.
-
-<!-- fin ⏸ WEB -->
 
 <!-- ⏸ NOTIFICACIONES — no publicar hasta la versión que las estrene. Ver la cabecera. -->
 
