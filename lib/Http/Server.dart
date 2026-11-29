@@ -134,6 +134,9 @@ class Server {
     // Matricular desde la última estación: su «No tiene permisos para editar»
     // es un abort(400) que en HTML se perdía.
     '/matriculas/matricularuno',
+    // «Datos de mi hijo» (28 nov 2026): su 422 trae `errors` por campo y su
+    // 409 la frase del alumno sin cuenta.
+    '/mis-hijos/',
   ];
 
   static bool pideJson(String direccion) =>

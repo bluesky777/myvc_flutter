@@ -12,6 +12,7 @@ import 'package:myvc_flutter/Screens/MuroScreen.dart';
 import 'package:myvc_flutter/Screens/NotasPerdidasScreen.dart';
 import 'package:myvc_flutter/Screens/NotasScreen.dart';
 import 'package:myvc_flutter/Screens/PanelScreen.dart';
+import 'package:myvc_flutter/Screens/DatosDeMiHijoScreen.dart';
 import 'package:myvc_flutter/Screens/MiDisciplinaScreen.dart';
 import 'package:myvc_flutter/Screens/MiMatriculaScreen.dart';
 import 'package:myvc_flutter/Screens/PrivacidadScreen.dart';
@@ -142,6 +143,10 @@ class RouteGenerator {
                 aviso: settings.arguments is AvisoDeCartera
                     ? settings.arguments as AvisoDeCartera
                     : null));
+      case '/datos-de-mi-hijo':
+        return MaterialPageRoute(
+            settings: settings,
+            builder: (context) => const DatosDeMiHijoScreen());
       case '/mi-disciplina':
         return MaterialPageRoute(
             settings: settings,

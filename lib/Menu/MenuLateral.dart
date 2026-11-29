@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:myvc_flutter/Controllers/LoginController.dart';
 import 'package:myvc_flutter/Http/AuthService.dart';
 import 'package:myvc_flutter/Models/PorteriaModel.dart';
+import 'package:myvc_flutter/Screens/DatosDeMiHijoScreen.dart';
 import 'package:myvc_flutter/Utils/ContextoAcademico.dart';
 import 'package:myvc_flutter/Utils/Interruptores.dart';
 import 'package:myvc_flutter/Utils/PermisosPorteria.dart';
@@ -147,6 +148,14 @@ class MenuLateral extends StatelessWidget {
             texto: 'Mi proceso',
             ruta: '/mi-matricula',
           ),
+        // Los datos personales que tiene el colegio, y pedir que se corrijan
+        // (28 nov 2026). Sin interruptor: entró desplegado en los diecisiete.
+        _opcion(
+          context,
+          icono: Icons.contact_page_outlined,
+          texto: DatosDeMiHijoScreen.tituloPara(usuario),
+          ruta: '/datos-de-mi-hijo',
+        ),
         // PQRS (9 oct 2026): sólo el acudiente radica. Ver Interruptores.pqrs.
         if (Interruptores.pqrs && usuario.esAcudiente)
           _opcion(

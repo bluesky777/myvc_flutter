@@ -1562,7 +1562,7 @@ retirar. Orden de Joseth: **primero la seguridad, luego el rendimiento**.
 
 ---
 
-## 11. «Datos de mi hijo»: ver y pedir corrección — DECIDIDO el 28 nov 2026
+## 11. «Datos de mi hijo»: ver y pedir corrección — HECHA (8myvc a9bad9aa, desplegada en los 17) y con pantalla en la app
 
 **Decisiones de Joseth (28 nov 2026):**
 
