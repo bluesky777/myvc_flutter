@@ -10,6 +10,11 @@ colegio** antes de subirlo: aquí se describe con fidelidad lo que la app hace,
 pero quién responde legalmente por esos datos es una decisión que no está en el
 código.
 
+> **La web (app2) — escrito y NO publicado (29 nov 2026).** Joseth eligió Google
+> Analytics también para la web. El bloque `⏸ WEB` la describe; entra en
+> `privacidad.html` **el mismo día** que se ponga el ID de medición en
+> `myvc_front/app2/src/app/core/metricas/metricas.ts`, ni antes ni después.
+>
 > **La analítica ya está dentro de la app** y este texto la describe: ver «Datos
 > de uso de la aplicación», que además dice cómo apagarla, porque el
 > interruptor existe —menú ▸ Privacidad—.
@@ -133,6 +138,31 @@ Apagarlo tiene efecto inmediato y la aplicación lo recuerda; el resto de la
 aplicación sigue funcionando igual. El ajuste es **de ese dispositivo**: si
 usted usa la aplicación en el teléfono y en una tableta, tendrá que apagarlo en
 cada uno.
+
+<!-- ⏸ WEB — no publicar hasta que app2 tenga el ID de medición (ver la cabecera). -->
+
+**En la página web.** La versión web de Mi Cole Virtual —la que se abre en el
+navegador con la dirección de su colegio— recoge las mismas estadísticas de uso
+con Google Analytics, también de Google. Se registra qué pantallas se abren,
+pero **nunca la dirección exacta de la página ni su título**, porque pueden
+llevar el nombre de un alumno: se envía sólo el tipo de pantalla —por ejemplo,
+«ficha de un alumno», sin decir de cuál—. Igual que en la aplicación, no se
+envía su nombre, su documento, su usuario, ninguna calificación ni ninguna
+anotación, y los únicos rasgos que acompañan a las estadísticas son el tipo de
+usuario y el colegio. No se usan para publicidad ni se cruzan con otros
+servicios de Google.
+
+Para funcionar, Google Analytics guarda en su navegador una cookie con un
+identificador aleatorio y recibe la dirección IP desde la que usted se conecta,
+como cualquier página que se visita. Ese identificador no dice quién es usted y
+desaparece si borra las cookies del navegador. Las estadísticas se conservan
+**dos meses**, igual que las de la aplicación.
+
+**También puede desactivarlas en la web.** En su perfil, en **Configuración ▸
+Privacidad**, hay un interruptor para dejar de enviarlas. El ajuste es **de ese
+navegador**: si entra desde otro equipo, o desde la aplicación, se elige aparte.
+
+<!-- fin ⏸ WEB -->
 
 <!-- ⏸ NOTIFICACIONES — no publicar hasta la versión que las estrene. Ver la cabecera. -->
 
