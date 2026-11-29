@@ -77,6 +77,18 @@ el que trabaja.
 docentes— permite registrar: calificaciones, asistencia a clase, tardanzas y
 ausencias a la institución, anotaciones de disciplina y porte del uniforme.
 
+**Datos personales del alumno.** El acudiente, y el propio alumno, pueden ver en
+la aplicación los datos personales que el colegio tiene del alumno: tipo y número
+de documento, tipo de sangre, EPS, teléfonos, correo, dirección, barrio, estrato,
+religión y Facebook. Algunos de ellos —el tipo de sangre, la EPS y la religión—
+son **datos sensibles**. Solo los ven el acudiente de ese alumno y el propio
+alumno; se consultan al servidor del colegio cada vez que se abre la pantalla y no
+se guardan en el teléfono. Si alguno está errado, se puede pedir que se corrija:
+el pedido llega a la secretaría del colegio, que lo aprueba o lo rechaza dato por
+dato, y hasta que lo aprueba el dato no cambia. Estos datos los recoge y responde
+por ellos el colegio, como el resto de la información del alumno; no se envían a
+las estadísticas de uso ni a ningún tercero.
+
 <!-- ⏸ CARTERA — no publicar hasta la versión que la estrene. Ver la cabecera. -->
 
 **Datos de su cuenta con el colegio.** Si su colegio lleva la tesorería en la
@@ -138,8 +150,9 @@ aplicación sigue funcionando igual. El ajuste es **de ese dispositivo**: si
 usted usa la aplicación en el teléfono y en una tableta, tendrá que apagarlo en
 cada uno.
 
-**En la página web.** La versión web de Mi Cole Virtual —la que se abre en el
-navegador con la dirección de su colegio— recoge las mismas estadísticas de uso
+**En la página web.** Las versiones web de Mi Cole Virtual —la que se abre en
+el navegador con la dirección de su colegio, y la aplicación en
+**app.micolevirtual.com**— recogen las mismas estadísticas de uso
 con Google Analytics, también de Google. Se registra qué pantallas se abren,
 pero **nunca la dirección exacta de la página ni su título**, porque pueden
 llevar el nombre de un alumno: se envía sólo el tipo de pantalla —por ejemplo,
@@ -155,8 +168,10 @@ como cualquier página que se visita. Ese identificador no dice quién es usted 
 desaparece si borra las cookies del navegador. Las estadísticas se conservan
 **dos meses**, igual que las de la aplicación.
 
-**También puede desactivarlas en la web.** En su perfil, en **Configuración ▸
-Privacidad**, hay un interruptor para dejar de enviarlas. El ajuste es **de ese
+**También puede desactivarlas en la web.** En la página de su colegio, en su
+perfil, en **Configuración ▸ Privacidad**; en app.micolevirtual.com, en el menú,
+en **Privacidad**, como en la aplicación. Ahí hay un interruptor para dejar de
+enviarlas. El ajuste es **de ese
 navegador**: si entra desde otro equipo, o desde la aplicación, se elige aparte.
 
 <!-- ⏸ NOTIFICACIONES — no publicar hasta la versión que las estrene. Ver la cabecera. -->

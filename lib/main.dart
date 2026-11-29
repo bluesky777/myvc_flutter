@@ -32,11 +32,14 @@ void main() async {
   // La condición es de las dos y no solo de la analítica: los avisos push se
   // apoyan en el mismo Firebase, y encadenarlos a que la analítica esté
   // disponible sería dejar que apagar una cosa apague la otra sin decirlo.
-  if (Analitica.disponible || Avisos.disponible) {
+  // En la web la analítica va por gtag.js, sin Firebase: ver Analitica.
+  if (kIsWeb) await Analitica.aplicarPreferencia();
+
+  if (Analitica.usaFirebase || Avisos.disponible) {
     try {
       await Firebase.initializeApp();
 
-      if (Analitica.disponible) {
+      if (Analitica.usaFirebase) {
         Analitica.arrancar();
         // Y respetar lo que este teléfono decidió la última vez. Va después de
         // arrancar y no antes porque quien lo apaga es el SDK, y para eso tiene

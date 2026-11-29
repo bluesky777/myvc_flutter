@@ -2,6 +2,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:myvc_flutter/Utils/PreferenciasAnalitica.dart';
+import 'package:myvc_flutter/Utils/analitica/gtag.dart';
 
 /// La analítica de uso, y el único sitio que habla con Firebase Analytics.
 ///
@@ -27,20 +28,31 @@ class Analitica {
   /// demás de esta clase se apoya en esto, no en [disponible].
   static FirebaseAnalytics? _analytics;
 
+  /// El ID de medición de la versión web: la app «MyVC app web» del Firebase
+  /// `micolevirtual-mobile`, registrada el 29 nov 2026. Es un flujo propio
+  /// dentro de la misma propiedad que Android y que app2 («MyVC web»,
+  /// G-89FECCEF6L), para que las tres se vean juntas y se distingan sin
+  /// filtrar por dominio.
+  static const idWeb = 'G-N83X4VKCDY';
+
+  /// Si gtag.js ya se cargó en esta pestaña. Sólo en web; ver [aplicarPreferencia].
+  static bool _web = false;
+
   /// Dónde se intenta medir.
   ///
-  /// Solo Android. En Firebase hay registrada una sola app —la de Android, con
-  /// su `google-services.json`—, y `Firebase.initializeApp()` sin opciones
-  /// explícitas no encuentra proyecto en la web: reventaría al arrancar en un
-  /// sitio donde hoy la app funciona. Cuando se registre la app web y se genere
-  /// `firebase_options.dart`, esto se amplía; hasta entonces, en web la
-  /// analítica es un no-op silencioso y la app se comporta igual que siempre.
+  /// Android, por Firebase, y la web, por gtag.js (29 nov 2026). La web **no**
+  /// pasa por Firebase: `Firebase.initializeApp()` sin opciones no encuentra
+  /// proyecto allí y reventaría el arranque, y para medir basta el ID de
+  /// medición. Ver [usaFirebase] e [idWeb]. iOS sigue fuera.
   ///
   /// Ojo: esto dice **dónde se quiere** medir, no si se está midiendo. Lo
   /// segundo lo dice `_analytics`, que solo deja de ser nulo si [arrancar] pudo
   /// de verdad. En `flutter test` esto vale `true` —el entorno de pruebas se
   /// presenta como Android— y aun así no se mide nada, que es lo correcto.
-  static bool get disponible =>
+  static bool get disponible => kIsWeb || usaFirebase;
+
+  /// Si la analítica de esta plataforma necesita `Firebase.initializeApp()`.
+  static bool get usaFirebase =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
   /// Si el dueño de este teléfono no la ha apagado.
@@ -82,6 +94,10 @@ class Analitica {
   /// no debe esperar a esto para seguir montando la app.
   static Future<void> aplicarPreferencia() async {
     _activa = await PreferenciasAnalitica.activa();
+    if (kIsWeb) {
+      _encenderWeb();
+      return;
+    }
     _intentarSiempre(
       () => _analytics?.setAnalyticsCollectionEnabled(_activa),
     );
@@ -95,6 +111,10 @@ class Analitica {
   static Future<void> cambiar(bool valor) async {
     _activa = valor;
     await PreferenciasAnalitica.setActiva(valor);
+    if (kIsWeb) {
+      _encenderWeb();
+      return;
+    }
     _intentarSiempre(() => _analytics?.setAnalyticsCollectionEnabled(valor));
   }
 
@@ -116,6 +136,10 @@ class Analitica {
   static List<NavigatorObserver>? _observadores;
 
   static List<NavigatorObserver> get observadores {
+    // En la web el observador existe siempre: si gtag.js no se cargó, lo que
+    // manda se queda en [pantalla], que no hace nada.
+    if (kIsWeb) return _observadores ??= [_ObservadorWeb()];
+
     final instancia = _analytics;
     if (instancia == null) return const [];
     return _observadores ??= [FirebaseAnalyticsObserver(analytics: instancia)];
@@ -132,6 +156,10 @@ class Analitica {
   /// en un colegio pequeño, cruzar rol con grupo o con asignatura deja a
   /// alguien solo en una casilla.
   static void sesion({required String rol, required String servidor}) {
+    if (kIsWeb) {
+      if (_enWeb) gtagSet({'rol': rol, 'colegio': _host(servidor)});
+      return;
+    }
     _intentar(() async {
       await _analytics?.setUserProperty(name: 'rol', value: rol);
       await _analytics?.setUserProperty(
@@ -147,6 +175,10 @@ class Analitica {
   /// pantallas bajo el rol del usuario anterior. Es el mismo cuidado que ya se
   /// tiene con el token en `AuthService.limpiar()`.
   static void olvidar() {
+    if (kIsWeb) {
+      if (_enWeb) gtagSet({'rol': null, 'colegio': null});
+      return;
+    }
     _intentar(() async {
       await _analytics?.setUserProperty(name: 'rol', value: null);
       await _analytics?.setUserProperty(name: 'colegio', value: null);
@@ -155,6 +187,18 @@ class Analitica {
 
   /// Una pantalla que no llegó por una ruta con nombre.
   static void pantalla(String nombre) {
+    if (kIsWeb) {
+      // El nombre de la ruta y no la URL de verdad, como app2: la página nunca
+      // lleva el id de nadie, y así tampoco podría colarse uno en el futuro.
+      final ruta = nombre.startsWith('/') ? nombre : '/$nombre';
+      if (_enWeb) {
+        gtagEvento('page_view', {
+          'page_title': ruta,
+          'page_location': '${Uri.base.origin}/app$ruta',
+        });
+      }
+      return;
+    }
     _intentar(() => _analytics?.logScreenView(screenName: nombre));
   }
 
@@ -164,6 +208,10 @@ class Analitica {
   /// una persona: «se guardaron 28 notas» contesta lo mismo que «Ana guardó 28
   /// notas» y no arrastra a nadie.
   static void evento(String nombre, {Map<String, Object>? datos}) {
+    if (kIsWeb) {
+      if (_enWeb) gtagEvento(nombre, datos ?? const {});
+      return;
+    }
     _intentar(() => _analytics?.logEvent(name: nombre, parameters: datos));
   }
 
@@ -185,6 +233,17 @@ class Analitica {
       evento('refresco_manual', datos: {'pantalla': pantalla});
       return recargar();
     };
+  }
+
+  /// Si en esta pestaña se puede mandar algo a gtag.
+  static bool get _enWeb => _web && _activa;
+
+  /// Carga gtag.js la primera vez que la preferencia lo permite, y pone o
+  /// quita `ga-disable-<ID>`. Apagada, gtag.js **ni se descarga**: quien dijo
+  /// que no, no contacta a Google en absoluto. Encender vale desde ya.
+  static void _encenderWeb() {
+    if (_activa && !_web) _web = gtagCargar(idWeb);
+    gtagApagado(idWeb, !_activa);
   }
 
   /// El host de una URL de colegio, o la cadena tal cual si no se puede leer.
@@ -220,5 +279,32 @@ class Analitica {
     } catch (_) {
       // Una métrica perdida no es un fallo de la app.
     }
+  }
+}
+
+/// Las pantallas de la web, con el nombre de la ruta. Hace lo que
+/// `FirebaseAnalyticsObserver` en Android: sólo rutas con nombre.
+class _ObservadorWeb extends RouteObserver<ModalRoute<dynamic>> {
+  void _contar(Route<dynamic>? ruta) {
+    final nombre = ruta?.settings.name;
+    if (ruta is PageRoute && nombre != null) Analitica.pantalla(nombre);
+  }
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    super.didPush(route, previousRoute);
+    _contar(route);
+  }
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    super.didReplace(newRoute: newRoute, oldRoute: oldRoute);
+    _contar(newRoute);
+  }
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    super.didPop(route, previousRoute);
+    _contar(previousRoute);
   }
 }

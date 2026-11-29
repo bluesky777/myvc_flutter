@@ -27,6 +27,10 @@
 
   <title>Mi Cole Virtual</title>
   <link rel="manifest" href="manifest.json">
+  <!-- La cola de gtag, sin red: sólo apila en dataLayer. gtag.js, que es lo
+       que habla con Google, lo carga Analitica y sólo si las estadísticas
+       están encendidas. Ver lib/Utils/analitica/gtag_web.dart. -->
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script>
 </head>
 <body>
   <!--
