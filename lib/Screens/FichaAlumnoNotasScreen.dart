@@ -531,6 +531,7 @@ class _FichaAlumnoNotasScreenState extends State<FichaAlumnoNotasScreen> {
         appBar: AppBar(
           title: TituloPantalla(
             titulo: widget.alumno.nombreEnLista,
+            esDato: true,
             subtitulo: '${widget.libro.asignatura.abrevGrupo}'
                 ' · ${widget.libro.asignatura.materia}',
           ),

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:myvc_flutter/Utils/PreferenciasSesion.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -25,6 +27,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// del colegio— el docente la desmarca, y entonces tampoco se guarda el token:
 /// sería la misma fuga que se cuidó con el usuario y la contraseña, pero peor,
 /// porque el siguiente entraría sin teclear nada. Ver [PreferenciasSesion].
+///
+/// **El token va al llavero del sistema** —Keychain en iOS, Keystore en
+/// Android—, no a `SharedPreferences`, que es un fichero en claro que sale en
+/// las copias de seguridad y en cualquier volcado del teléfono. El resto
+/// (servidor y usuario) no abre ninguna puerta y se queda donde estaba.
+///
+/// En la web no hay llavero: `flutter_secure_storage` cifra con una clave que
+/// guarda en el mismo `localStorage`, que no protege de nada. Allí el token
+/// sigue en `SharedPreferences`.
 class SesionGuardada {
   static const String claveToken = 'sesionToken';
   static const String claveServidor = 'sesionServidor';
@@ -40,6 +51,49 @@ class SesionGuardada {
   /// Si el servidor se escribió a mano —el 'Otro' del login—, que se traduce
   /// en otras rutas para la API y las imágenes.
   final bool local;
+
+  static const FlutterSecureStorage _llavero = FlutterSecureStorage();
+
+  static Future<void> _escribirToken(String token) async {
+    if (kIsWeb) {
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.setString(claveToken, token);
+      return;
+    }
+    await _llavero.write(key: claveToken, value: token);
+  }
+
+  /// El token guardado. Si quedó uno en `SharedPreferences` —instalaciones de
+  /// antes del llavero—, se pasa al llavero y se borra de allí: actualizar la
+  /// app no saca a nadie de su sesión.
+  static Future<String?> _leerToken() async {
+    final preferences = await SharedPreferences.getInstance();
+    final enClaro = preferences.getString(claveToken);
+    if (kIsWeb) return enClaro;
+
+    if (enClaro != null && enClaro.isNotEmpty) {
+      await _llavero.write(key: claveToken, value: enClaro);
+      await preferences.remove(claveToken);
+      return enClaro;
+    }
+
+    try {
+      return await _llavero.read(key: claveToken);
+    } catch (_) {
+      // Un llavero que no se deja leer —una copia restaurada en otro teléfono,
+      // cuya clave no viajó— es lo mismo que no tener sesión.
+      return null;
+    }
+  }
+
+  static Future<void> _borrarToken() async {
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.remove(claveToken);
+    if (kIsWeb) return;
+    try {
+      await _llavero.delete(key: claveToken);
+    } catch (_) {}
+  }
 
   SesionGuardada({
     required this.token,
@@ -60,8 +114,8 @@ class SesionGuardada {
       return;
     }
 
+    await _escribirToken(token);
     final preferences = await SharedPreferences.getInstance();
-    await preferences.setString(claveToken, token);
     await preferences.setString(claveServidor, servidor);
     await preferences.setString(claveUsuario, usuario);
     await preferences.setBool(claveServidorLocal, local);
@@ -69,18 +123,24 @@ class SesionGuardada {
 
   /// La sesión guardada, o null si no hay ninguna que valga.
   static Future<SesionGuardada?> leer() async {
+    final token = await _leerToken();
     final preferences = await SharedPreferences.getInstance();
-
-    final token = preferences.getString(claveToken);
     final servidor = preferences.getString(claveServidor);
     final usuario = preferences.getString(claveUsuario);
 
     // Las tres o ninguna. Sin token no hay sesión; sin servidor no hay a quién
     // preguntar; sin el usuario, la app arrancaría sin saber quién entró ni con
     // qué periodo, que es medio funcionar y se ve peor que no funcionar.
+    //
+    // En iOS el llavero sobrevive a desinstalar la app y `SharedPreferences`
+    // no: un token sin servidor ni usuario es de una instalación anterior, y
+    // se borra en vez de dejarlo vivo y sin dueño.
     if (token == null || token.isEmpty) return null;
-    if (servidor == null || servidor.isEmpty) return null;
-    if (usuario == null || usuario.isEmpty) return null;
+    if (servidor == null || servidor.isEmpty ||
+        usuario == null || usuario.isEmpty) {
+      await _borrarToken();
+      return null;
+    }
 
     return SesionGuardada(
       token: token,
@@ -100,16 +160,16 @@ class SesionGuardada {
   /// No crea una sesión donde no la había: si el equipo no recuerda nada, esto
   /// tampoco puede ser la puerta de atrás por la que se guarde.
   static Future<void> actualizarUsuario(String usuario) async {
+    final token = await _leerToken();
+    if (token == null || token.isEmpty) return;
+
     final preferences = await SharedPreferences.getInstance();
-
-    if (preferences.getString(claveToken) == null) return;
-
     await preferences.setString(claveUsuario, usuario);
   }
 
   static Future<void> borrar() async {
+    await _borrarToken();
     final preferences = await SharedPreferences.getInstance();
-    await preferences.remove(claveToken);
     await preferences.remove(claveServidor);
     await preferences.remove(claveUsuario);
     await preferences.remove(claveServidorLocal);

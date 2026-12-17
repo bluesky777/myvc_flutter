@@ -7,6 +7,7 @@ import 'package:myvc_flutter/Menu/PantallaConMenu.dart';
 import 'package:myvc_flutter/Utils/Avisos.dart';
 import 'package:myvc_flutter/Utils/AvisosGuardados.dart';
 import 'package:myvc_flutter/Utils/PreferenciasAvisos.dart';
+import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 
 /// Qué avisos quiere recibir **este teléfono**.
 ///
@@ -126,7 +127,7 @@ class _NotificacionesScreenState extends State<NotificacionesScreen> {
       pantalla: Scaffold(
         backgroundColor: const Color(0xFFF4F5F7),
         appBar: AppBar(
-          title: const Text('Notificaciones'),
+          title: const TituloPantalla.sencillo('Notificaciones'),
           leading: IconButton(
             icon: const Icon(Icons.menu),
             onPressed: () => _drawerController.toggle!(),

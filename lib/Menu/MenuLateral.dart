@@ -6,6 +6,7 @@ import 'package:myvc_flutter/Screens/DatosDeMiHijoScreen.dart';
 import 'package:myvc_flutter/Utils/ContextoAcademico.dart';
 import 'package:myvc_flutter/Utils/Interruptores.dart';
 import 'package:myvc_flutter/Utils/PermisosPorteria.dart';
+import 'package:myvc_flutter/Widgets/PalabraBilingue.dart';
 
 /// El menú lateral, uno solo para toda la app.
 ///
@@ -37,7 +38,7 @@ class MenuLateral extends StatelessWidget {
                   Divider(height: 20, thickness: 2, indent: 20, endIndent: 20),
                   ListTile(
                     leading: Icon(Icons.logout),
-                    title: Text('Cerrar sesión'),
+                    title: const RotuloDeMenu('Cerrar sesión'),
                     onTap: () async {
                       await LoginController().logout();
 
@@ -288,6 +289,28 @@ class MenuLateral extends StatelessWidget {
       ruta: '/disciplina',
     ));
 
+    // «Mi día» (17 dic 2026): sólo a quien tiene un grupo cuyo grado lo lleva
+    // —`modulos.mi_dia` del login—, como en la web.
+    if (Interruptores.infancia && usuario.modulos.contains('mi_dia')) {
+      opciones.add(_opcion(
+        context,
+        icono: Icons.wb_sunny_outlined,
+        texto: 'Mi día',
+        ruta: '/mi-dia',
+      ));
+    }
+
+    // El portafolio de cada niño: el docente toma la foto con el celular y la
+    // sube ahí mismo (17 dic 2026).
+    if (Interruptores.infancia) {
+      opciones.add(_opcion(
+        context,
+        icono: Icons.photo_library_outlined,
+        texto: 'Portafolio',
+        ruta: '/portafolio',
+      ));
+    }
+
     // Solo para quien administra cuentas —superusuario, Admin o Secretario—, y
     // aquí sí se esconde de verdad en vez de enseñarla en gris como
     // Configuración. La diferencia es qué se ve dentro: Configuración le
@@ -431,7 +454,7 @@ class MenuLateral extends StatelessWidget {
   }) {
     return ListTile(
       leading: Icon(icono),
-      title: Text(texto),
+      title: RotuloDeMenu(texto),
       onTap: () => Navigator.pushNamedAndRemoveUntil(
           context, ruta, (_) => false,
           arguments: argumentos),

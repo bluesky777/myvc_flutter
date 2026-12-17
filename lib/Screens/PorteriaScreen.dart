@@ -5,13 +5,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:myvc_flutter/Http/PorteriaApi.dart';
+import 'package:myvc_flutter/Http/RecogidaApi.dart';
 import 'package:myvc_flutter/Http/Server.dart';
 import 'package:myvc_flutter/Menu/PantallaConMenu.dart';
 import 'package:myvc_flutter/Models/PorteriaModel.dart';
+import 'package:myvc_flutter/Models/RecogidaModel.dart';
 import 'package:myvc_flutter/Utils/FechaServidor.dart';
+import 'package:myvc_flutter/Utils/Interruptores.dart';
 import 'package:myvc_flutter/Widgets/AvatarPersona.dart';
+import 'package:myvc_flutter/Widgets/PalabraBilingue.dart';
 import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 import 'package:myvc_flutter/constantes.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+part 'PorteriaSalida.dart';
 
 /// PORTERÍA (Joseth, 9 oct 2026): la cámara arriba y el buscador abajo. En el
 /// menú se llama «Control de entrada» desde el 28 oct: la entrada la hacen
@@ -101,6 +108,15 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
   _Letrero? _letrero;
   Timer? _temporizadorDeshacer;
 
+  // La salida (ver PorteriaSalida.dart).
+  /// Los niños que están en la puerta: el elegido, o los del código leído.
+  List<NinoQueSale> _ninos = const [];
+  List<SalidaDeAlumno> _salidas = const [];
+  bool _salidasCargadas = false;
+
+  /// `alumno:parentesco` de la entrega en curso.
+  String? _entregando;
+
   @override
   void initState() {
     super.initState();
@@ -127,6 +143,9 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
     if (mounted) super.setState(fn);
   }
 
+  /// [setState] para PorteriaSalida.dart: una extensión no puede llamarlo.
+  void _repintar(VoidCallback fn) => setState(fn);
+
   Future<void> _traer() async {
     setState(() {
       _cargando = true;
@@ -148,6 +167,7 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
         }
         _cargando = false;
       });
+      if (_modo == ModoDeEntrada.salida) _traerSalidas();
     } catch (err) {
       setState(() {
         _errorAlTraer = '$err'.replaceFirst('Exception: ', '');
@@ -205,14 +225,21 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
     // El carné que sigue delante de la cámara se vuelve a leer en el modo
     // nuevo: el docente cambió de modo justo por él.
     _ultimoCodigo = null;
-    setState(() => _modo = modo);
+    setState(() {
+      _modo = modo;
+      // La tarjeta de un modo no sirve en el otro.
+      _letrero = null;
+      _ninos = const [];
+    });
+    if (modo == ModoDeEntrada.salida) _traerSalidas();
   }
 
   /// Lo que hace el carné (o el alumno elegido en el buscador) según el modo.
-  Future<void> _registrar({String? codigo, AlumnoDePorteria? alumno}) =>
-      _modo == ModoDeEntrada.tardanza
-          ? _poner(codigo: codigo, alumno: alumno)
-          : _leer(codigo: codigo, alumno: alumno);
+  Future<void> _registrar({String? codigo, AlumnoDePorteria? alumno}) => switch (_modo) {
+        ModoDeEntrada.tardanza => _poner(codigo: codigo, alumno: alumno),
+        ModoDeEntrada.soloNovedad => _leer(codigo: codigo, alumno: alumno),
+        ModoDeEntrada.salida => _salidaRegistrar(codigo: codigo, alumno: alumno),
+      };
 
   // ------------------------------------------------------------- tardanzas
 
@@ -320,7 +347,7 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
     });
   }
 
-  Future<bool> _confirmar({required String titulo, required String pregunta}) async {
+  Future<bool> _confirmar({required String titulo, required String pregunta, String textoSi = 'Quitar'}) async {
     final si = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -332,7 +359,7 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
               child: const Text('No')),
           TextButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Quitar')),
+              child: Text(textoSi)),
         ],
       ),
     );
@@ -426,7 +453,9 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
         appBar: AppBar(
           title: TituloPantalla(
             titulo: 'Control de entrada',
-            subtitulo: tardanzas == 0 && novedades == 0
+            subtitulo: _modo == ModoDeEntrada.salida
+                ? (_salidas.isEmpty ? 'Nadie ha salido hoy' : '${_salidas.length == 1 ? '1 salida' : '${_salidas.length} salidas'} hoy')
+                : tardanzas == 0 && novedades == 0
                 ? 'Sin tardanzas ni novedades hoy'
                 : '${tardanzas == 1 ? '1 tardanza' : '$tardanzas tardanzas'}'
                     ' · ${novedades == 1 ? '1 novedad' : '$novedades novedades'} hoy',
@@ -463,7 +492,9 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Al escanear un carné se registra:',
+            _modo == ModoDeEntrada.salida
+                ? 'Lee el código de quien recoge, o el carné del niño:'
+                : 'Al escanear un carné se registra:',
             style: TextStyle(fontSize: 12.5, color: Colors.grey.shade700),
           ),
           const SizedBox(height: 4),
@@ -472,13 +503,19 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
               ButtonSegment(
                 value: ModoDeEntrada.tardanza,
                 icon: Icon(Icons.schedule),
-                label: Text('Tardanza'),
+                label: TextoBilingue('Tardanza', conEspanol: false),
               ),
               ButtonSegment(
                 value: ModoDeEntrada.soloNovedad,
                 icon: Icon(Icons.checkroom_outlined),
-                label: Text('Sólo novedad'),
+                label: TextoBilingue('Novedad', conEspanol: false),
               ),
+              if (Interruptores.infancia)
+                ButtonSegment(
+                  value: ModoDeEntrada.salida,
+                  icon: Icon(Icons.logout),
+                  label: TextoBilingue('Salida', conEspanol: false),
+                ),
             ],
             selected: {_modo},
             showSelectedIcon: false,
@@ -496,7 +533,7 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
     final alto = MediaQuery.sizeOf(context).height;
     // Con la tarjeta del alumno a la vista la cámara se encoge: el bloque de la
     // novedad necesita el sitio, y el carné se lee igual en un recuadro menor.
-    final conTarjeta = _letrero?.alumno != null;
+    final conTarjeta = _letrero?.alumno != null || (_modo == ModoDeEntrada.salida && _ninos.isNotEmpty);
     final altura = escribiendo
         ? 96.0
         : conTarjeta
@@ -723,7 +760,9 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
         if (l?.error != null) SliverToBoxAdapter(child: _letreroDeError(l!.error!)),
-        if (l?.alumno != null && !buscando) SliverToBoxAdapter(child: _tarjeta(l!)),
+        if (l?.alumno != null && !buscando && _modo != ModoDeEntrada.salida) SliverToBoxAdapter(child: _tarjeta(l!)),
+        if (_modo == ModoDeEntrada.salida && !buscando)
+          for (final n in _ninos) SliverToBoxAdapter(child: _tarjetaDeSalida(n)),
         SliverPersistentHeader(
           pinned: true,
           delegate: _Fijo(
@@ -769,7 +808,11 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
 
     final texto = _buscador.text.trim();
     if (texto.isNotEmpty) return _resultados(texto);
-    return _modo == ModoDeEntrada.tardanza ? _tardanzasDeHoy() : _novedadesDeHoy();
+    return switch (_modo) {
+      ModoDeEntrada.tardanza => _tardanzasDeHoy(),
+      ModoDeEntrada.soloNovedad => _novedadesDeHoy(),
+      ModoDeEntrada.salida => _salidasDeHoy(),
+    };
   }
 
   Widget _aviso(String texto) => SliverToBoxAdapter(
@@ -786,7 +829,7 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
   Widget _encabezado(String texto) => SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-          child: Text(texto, style: Theme.of(context).textTheme.titleSmall),
+          child: TextoBilingue(texto, estilo: Theme.of(context).textTheme.titleSmall),
         ),
       );
 
@@ -804,6 +847,7 @@ class _PorteriaScreenState extends State<PorteriaScreen> {
         _alumnos.where((a) => a.coincide(palabras)).take(40).toList();
 
     if (hallados.isEmpty) return [_aviso('Nadie con ese nombre este año.')];
+    if (_modo == ModoDeEntrada.salida) return [_resultadosDeSalida(hallados)];
 
     final conTardanza = _modo == ModoDeEntrada.tardanza;
 

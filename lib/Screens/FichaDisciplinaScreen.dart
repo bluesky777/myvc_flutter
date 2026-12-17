@@ -152,6 +152,7 @@ class _FichaDisciplinaScreenState extends State<FichaDisciplinaScreen> {
               Expanded(
                 child: TituloPantalla(
                   titulo: alumno.nombreCompleto,
+                  esDato: true,
                   subtitulo: 'Ficha de disciplina',
                 ),
               ),

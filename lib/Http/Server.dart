@@ -105,6 +105,13 @@ class Server {
     // enseña —«Ese carné ya es de…»— y el 404 de un carné sin dueño trae
     // `{desconocido: true}`, que es lo que abre «¿De quién es?».
     '/porteria/',
+    // Quién recoge al niño (17 dic 2026): el 403 «El permiso de otro acudiente
+    // lo cambia el colegio» y el 409 de la persona repetida se enseñan tal cual.
+    '/recogida/',
+    // El portafolio (17 dic 2026): «Escribe un título de hasta 160 letras».
+    '/aprendizaje/',
+    // «Mi día» (17 dic 2026): «Todavía no hay nada que enviar», «Ninguno de tus grupos lleva…».
+    '/mi-dia/',
     '/requisitos/recorrido/',
     '/requisitos/mi-recorrido/',
     // «Mi perfil», que entraron con su pantalla el 24 sep 2026 y nunca
@@ -137,6 +144,8 @@ class Server {
     // «Datos de mi hijo» (28 nov 2026): su 422 trae `errors` por campo y su
     // 409 la frase del alumno sin cuenta.
     '/mis-hijos/',
+    // El nivel de idioma (16 dic 2026): ruta nueva, sin cliente viejo.
+    '/idioma',
   ];
 
   static bool pideJson(String direccion) =>

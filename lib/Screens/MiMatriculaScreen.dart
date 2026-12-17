@@ -8,6 +8,7 @@ import 'package:myvc_flutter/Menu/PantallaConMenu.dart';
 import 'package:myvc_flutter/Models/MiRecorridoModel.dart';
 import 'package:myvc_flutter/Utils/PaletaEstaciones.dart';
 import 'package:myvc_flutter/Widgets/SelectorAcudido.dart';
+import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 
 /// «Mi proceso»: en qué va la matrícula, contado para la familia.
 ///
@@ -170,7 +171,7 @@ class _MiMatriculaScreenState extends State<MiMatriculaScreen> {
       pantalla: Scaffold(
         backgroundColor: PaletaEstaciones.fondo,
         appBar: AppBar(
-          title: const Text('Mi proceso'),
+          title: const TituloPantalla.sencillo('Mi proceso'),
           leading: IconButton(
             icon: const Icon(Icons.menu),
             onPressed: _abrirMenu,

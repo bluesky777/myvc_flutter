@@ -8,6 +8,7 @@ import 'package:myvc_flutter/Models/AsignaturaModel.dart';
 import 'package:myvc_flutter/Models/AsistenciaModel.dart';
 import 'package:myvc_flutter/Utils/FechaServidor.dart';
 import 'package:myvc_flutter/Widgets/AvatarPersona.dart';
+import 'package:myvc_flutter/Widgets/PalabraBilingue.dart';
 import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 import 'package:myvc_flutter/Widgets/SelectorDia.dart';
 import 'package:myvc_flutter/Widgets/SelectorDocente.dart';
@@ -448,7 +449,7 @@ class _AsistenciaClaseScreenState extends State<AsistenciaClaseScreen> {
             SizedBox(height: 16),
             Text(error!, textAlign: TextAlign.center),
             SizedBox(height: 16),
-            ElevatedButton(onPressed: _arrancar, child: Text('Reintentar')),
+            ElevatedButton(onPressed: _arrancar, child: TextoBilingue('Reintentar')),
           ],
         ),
       );
@@ -517,7 +518,7 @@ class _AsistenciaClaseScreenState extends State<AsistenciaClaseScreen> {
       color: esHoy ? null : Colors.amber.shade50,
       child: ListTile(
         leading: Icon(Icons.event, color: kPrimaryColor),
-        title: Text('Faltó el día'),
+        title: TextoBilingue('Faltó el día'),
         subtitle: Text(
           esHoy ? '${formatoDia(fechaFalta)} (hoy)' : formatoDia(fechaFalta),
           style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
@@ -525,7 +526,7 @@ class _AsistenciaClaseScreenState extends State<AsistenciaClaseScreen> {
         trailing: TextButton.icon(
           onPressed: algoGuardando ? null : _elegirFechaFalta,
           icon: Icon(Icons.calendar_today, size: 18),
-          label: Text('Cambiar'),
+          label: TextoBilingue('Cambiar'),
         ),
       ),
     );
@@ -539,7 +540,10 @@ class _AsistenciaClaseScreenState extends State<AsistenciaClaseScreen> {
       ocupado: _guardando.contains('agregar-$tipo'),
       child: Column(
         children: [
-          Text(titulo, style: TextStyle(fontWeight: FontWeight.w600)),
+          TextoBilingue(titulo,
+              alineacion: TextAlign.center,
+              estilo: TextStyle(fontWeight: FontWeight.w600),
+              conAltavoz: true),
           const SizedBox(height: 8),
           Text('$cantidad',
               style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold)),
@@ -547,7 +551,7 @@ class _AsistenciaClaseScreenState extends State<AsistenciaClaseScreen> {
           ElevatedButton.icon(
             onPressed: () => _agregar(tipo),
             icon: Icon(Icons.add, size: 18),
-            label: Text('Agregar'),
+            label: TextoBilingue('Agregar'),
             style: ElevatedButton.styleFrom(
               backgroundColor: color,
               foregroundColor: Colors.white,

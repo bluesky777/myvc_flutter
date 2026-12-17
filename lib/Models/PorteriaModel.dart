@@ -13,6 +13,10 @@ enum ModoDeEntrada {
   /// Sólo enseña al alumno, para anotarle la novedad de uniforme al que llegó
   /// a tiempo. No pone tardanza.
   soloNovedad,
+
+  /// La salida (17 dic 2026): se lee el código de quien viene a recoger —o el
+  /// carné del niño, o se busca— y se entrega a quien tiene permiso.
+  salida,
 }
 
 /// Las novedades que se anotan en la entrada, en el orden en que salen los

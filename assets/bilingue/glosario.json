@@ -1,0 +1,3762 @@
+{
+ "Inicio": [
+  "Home",
+  "home",
+  "inicio"
+ ],
+ "Docentes": [
+  "Teachers",
+  "teachers",
+  "docentes"
+ ],
+ "Docente": [
+  "Teacher",
+  "teacher",
+  "docente"
+ ],
+ "Editar docentes": [
+  "Edit teachers",
+  "edit-teachers",
+  "editar-docentes"
+ ],
+ "Avance de los docentes": [
+  "Teacher progress",
+  "teacher-progress",
+  "avance-de-los-docentes"
+ ],
+ "Firmas por aprobar": [
+  "Signatures to approve",
+  "signatures-to-approve",
+  "firmas-por-aprobar"
+ ],
+ "Fotos de docentes": [
+  "Teacher photos",
+  "teacher-photos",
+  "fotos-de-docentes"
+ ],
+ "Firmas de docentes": [
+  "Teacher signatures",
+  "teacher-signatures",
+  "firmas-de-docentes"
+ ],
+ "Ficha del docente": [
+  "Teacher profile",
+  "teacher-profile",
+  "ficha-del-docente"
+ ],
+ "Perfil del docente": [
+  "Teacher profile",
+  "teacher-profile",
+  "perfil-del-docente"
+ ],
+ "Asignaturas del docente": [
+  "Teacher's courses",
+  "teacher-s-courses",
+  "asignaturas-del-docente"
+ ],
+ "Docentes del colegio": [
+  "School teachers",
+  "school-teachers",
+  "docentes-del-colegio"
+ ],
+ "Docentes del grupo": [
+  "Group teachers",
+  "group-teachers",
+  "docentes-del-grupo"
+ ],
+ "Académico": [
+  "Academics",
+  "academics",
+  "academico"
+ ],
+ "Mis asignaturas": [
+  "My courses",
+  "my-courses",
+  "mis-asignaturas"
+ ],
+ "Asignaturas": [
+  "Courses",
+  "courses",
+  "asignaturas"
+ ],
+ "Asignaturas por docente": [
+  "Courses by teacher",
+  "courses-by-teacher",
+  "asignaturas-por-docente"
+ ],
+ "Planilla de notas": [
+  "Gradebook",
+  "gradebook",
+  "planilla-de-notas"
+ ],
+ "Planillas en papel": [
+  "Paper gradebooks",
+  "paper-gradebooks",
+  "planillas-en-papel"
+ ],
+ "Planillas del grupo": [
+  "Group gradebooks",
+  "group-gradebooks",
+  "planillas-del-grupo"
+ ],
+ "Planillas del profesor": [
+  "Teacher gradebooks",
+  "teacher-gradebooks",
+  "planillas-del-profesor"
+ ],
+ "Planillas escaneadas": [
+  "Scanned gradebooks",
+  "scanned-gradebooks",
+  "planillas-escaneadas"
+ ],
+ "Subir una planilla": [
+  "Upload a gradebook",
+  "upload-a-gradebook",
+  "subir-una-planilla"
+ ],
+ "Planilla": [
+  "Gradebook",
+  "gradebook",
+  "planilla"
+ ],
+ "Notas": [
+  "Grades",
+  "grades",
+  "notas"
+ ],
+ "Mis notas": [
+  "My grades",
+  "my-grades",
+  "mis-notas"
+ ],
+ "Notas de un alumno": [
+  "A student's grades",
+  "a-student-s-grades",
+  "notas-de-un-alumno"
+ ],
+ "Notas perdidas": [
+  "Failing grades",
+  "failing-grades",
+  "notas-perdidas"
+ ],
+ "Recuperación del año": [
+  "Make-up work for the year",
+  "make-up-work-for-the-year",
+  "recuperacion-del-ano"
+ ],
+ "Promocionar notas": [
+  "Carry grades forward",
+  "carry-grades-forward",
+  "promocionar-notas"
+ ],
+ "Recalcular definitivas del año": [
+  "Recalculate final grades",
+  "recalculate-final-grades",
+  "recalcular-definitivas-del-ano"
+ ],
+ "Definitivas por periodo": [
+  "Final grades by term",
+  "final-grades-by-term",
+  "definitivas-por-periodo"
+ ],
+ "Nivelaciones del grupo": [
+  "Group make-up grades",
+  "group-make-up-grades",
+  "nivelaciones-del-grupo"
+ ],
+ "Acta de nivelación": [
+  "Make-up record",
+  "make-up-record",
+  "acta-de-nivelacion"
+ ],
+ "Nota que necesita en el periodo 4": [
+  "Grade needed in term 4",
+  "grade-needed-in-term-4",
+  "nota-que-necesita-en-el-periodo-4"
+ ],
+ "Rendimiento por asignatura": [
+  "Performance by course",
+  "performance-by-course",
+  "rendimiento-por-asignatura"
+ ],
+ "Evolución del alumno": [
+  "Student progress",
+  "student-progress",
+  "evolucion-del-alumno"
+ ],
+ "Copiar unidades": [
+  "Copy units",
+  "copy-units",
+  "copiar-unidades"
+ ],
+ "Unidades": [
+  "Units",
+  "units",
+  "unidades"
+ ],
+ "Nueva unidad": [
+  "New unit",
+  "new-unit",
+  "nueva-unidad"
+ ],
+ "Editar unidad": [
+  "Edit unit",
+  "edit-unit",
+  "editar-unidad"
+ ],
+ "Nueva subunidad": [
+  "New sub-unit",
+  "new-sub-unit",
+  "nueva-subunidad"
+ ],
+ "Editar subunidad": [
+  "Edit sub-unit",
+  "edit-sub-unit",
+  "editar-subunidad"
+ ],
+ "Calificar con rúbrica": [
+  "Grade with a rubric",
+  "grade-with-a-rubric",
+  "calificar-con-rubrica"
+ ],
+ "Rúbricas": [
+  "Rubrics",
+  "rubrics",
+  "rubricas"
+ ],
+ "Mis competencias": [
+  "My skills",
+  "my-skills",
+  "mis-competencias"
+ ],
+ "Competencias del grupo": [
+  "Group skills",
+  "group-skills",
+  "competencias-del-grupo"
+ ],
+ "Mi preparador": [
+  "My lesson planner",
+  "my-lesson-planner",
+  "mi-preparador"
+ ],
+ "Revisión de preparadores": [
+  "Lesson plan review",
+  "lesson-plan-review",
+  "revision-de-preparadores"
+ ],
+ "Plan de área": [
+  "Subject area plan",
+  "subject-area-plan",
+  "plan-de-area"
+ ],
+ "Plan del área": [
+  "Subject area plan",
+  "subject-area-plan",
+  "plan-del-area"
+ ],
+ "Plan de evaluación": [
+  "Assessment plan",
+  "assessment-plan",
+  "plan-de-evaluacion"
+ ],
+ "Directores de área": [
+  "Subject area heads",
+  "subject-area-heads",
+  "directores-de-area"
+ ],
+ "Boletines independientes": [
+  "Individual report cards",
+  "individual-report-cards",
+  "boletines-independientes"
+ ],
+ "Boletines de otros colegios": [
+  "Report cards from other schools",
+  "report-cards-from-other-schools",
+  "boletines-de-otros-colegios"
+ ],
+ "Boletines de periodo": [
+  "Term report cards",
+  "term-report-cards",
+  "boletines-de-periodo"
+ ],
+ "Boletines finales": [
+  "Final report cards",
+  "final-report-cards",
+  "boletines-finales"
+ ],
+ "Boletines finales de preescolar": [
+  "Preschool final report cards",
+  "preschool-final-report-cards",
+  "boletines-finales-de-preescolar"
+ ],
+ "Boletín": [
+  "Report card",
+  "report-card",
+  "boletin"
+ ],
+ "Boletín final": [
+  "Final report card",
+  "final-report-card",
+  "boletin-final"
+ ],
+ "Boletín del estudiante": [
+  "Student report card",
+  "student-report-card",
+  "boletin-del-estudiante"
+ ],
+ "Boletín independiente": [
+  "Individual report card",
+  "individual-report-card",
+  "boletin-independiente"
+ ],
+ "Periodos": [
+  "Terms",
+  "terms",
+  "periodos"
+ ],
+ "Años lectivos": [
+  "School years",
+  "school-years",
+  "anos-lectivos"
+ ],
+ "Trabajar sin internet": [
+  "Work offline",
+  "work-offline",
+  "trabajar-sin-internet"
+ ],
+ "Personas": [
+  "People",
+  "people",
+  "personas"
+ ],
+ "Alumnos": [
+  "Students",
+  "students",
+  "alumnos"
+ ],
+ "Nuevo alumno": [
+  "New student",
+  "new-student",
+  "nuevo-alumno"
+ ],
+ "Alumnos del grupo": [
+  "Group students",
+  "group-students",
+  "alumnos-del-grupo"
+ ],
+ "Alumnos duplicados": [
+  "Duplicate students",
+  "duplicate-students",
+  "alumnos-duplicados"
+ ],
+ "Alumnos sin matrícula": [
+  "Students not enrolled",
+  "students-not-enrolled",
+  "alumnos-sin-matricula"
+ ],
+ "Listado alumnos": [
+  "Student list",
+  "student-list",
+  "listado-alumnos"
+ ],
+ "Importar alumnos": [
+  "Import students",
+  "import-students",
+  "importar-alumnos"
+ ],
+ "Datos del alumno": [
+  "Student information",
+  "student-information",
+  "datos-del-alumno"
+ ],
+ "Ficha de la persona": [
+  "Personal profile",
+  "personal-profile",
+  "ficha-de-la-persona"
+ ],
+ "Acudientes": [
+  "Parents and guardians",
+  "parents-and-guardians",
+  "acudientes"
+ ],
+ "Datos de mi hijo": [
+  "My child's information",
+  "my-child-s-information",
+  "datos-de-mi-hijo"
+ ],
+ "Mis datos": [
+  "My information",
+  "my-information",
+  "mis-datos"
+ ],
+ "Mi perfil": [
+  "My profile",
+  "my-profile",
+  "mi-perfil"
+ ],
+ "Perfil": [
+  "Profile",
+  "profile",
+  "perfil"
+ ],
+ "Mi cuenta": [
+  "My account",
+  "my-account",
+  "mi-cuenta"
+ ],
+ "Usuarios": [
+  "Users",
+  "users",
+  "usuarios"
+ ],
+ "Imágenes": [
+  "Pictures",
+  "pictures",
+  "imagenes"
+ ],
+ "Mi galería": [
+  "My gallery",
+  "my-gallery",
+  "mi-galeria"
+ ],
+ "Mi firma": [
+  "My signature",
+  "my-signature",
+  "mi-firma"
+ ],
+ "Dibuja tu firma": [
+  "Draw your signature",
+  "draw-your-signature",
+  "dibuja-tu-firma"
+ ],
+ "Mi carné": [
+  "My ID card",
+  "my-id-card",
+  "mi-carne"
+ ],
+ "Carnés": [
+  "ID cards",
+  "id-cards",
+  "carnes"
+ ],
+ "Códigos de carné": [
+  "ID card codes",
+  "id-card-codes",
+  "codigos-de-carne"
+ ],
+ "Cambiar la contraseña": [
+  "Change password",
+  "change-password",
+  "cambiar-la-contrasena"
+ ],
+ "Directorio del grupo": [
+  "Group directory",
+  "group-directory",
+  "directorio-del-grupo"
+ ],
+ "Perfil del grupo": [
+  "Group profile",
+  "group-profile",
+  "perfil-del-grupo"
+ ],
+ "Matrículas": [
+  "Enrollment",
+  "enrollment",
+  "matriculas"
+ ],
+ "Matricular": [
+  "Enroll",
+  "enroll",
+  "matricular"
+ ],
+ "Mi matrícula": [
+  "My enrollment",
+  "my-enrollment",
+  "mi-matricula"
+ ],
+ "Mi proceso": [
+  "My enrollment steps",
+  "my-enrollment-steps",
+  "mi-proceso"
+ ],
+ "Matrículas del alumno": [
+  "Student enrollment",
+  "student-enrollment",
+  "matriculas-del-alumno"
+ ],
+ "Prematrículas": [
+  "Pre-enrollment",
+  "pre-enrollment",
+  "prematriculas"
+ ],
+ "Ficha de matrícula": [
+  "Enrollment form",
+  "enrollment-form",
+  "ficha-de-matricula"
+ ],
+ "Requisitos de matrícula": [
+  "Enrollment requirements",
+  "enrollment-requirements",
+  "requisitos-de-matricula"
+ ],
+ "Aspirantes": [
+  "Applicants",
+  "applicants",
+  "aspirantes"
+ ],
+ "Ficha del aspirante": [
+  "Applicant profile",
+  "applicant-profile",
+  "ficha-del-aspirante"
+ ],
+ "Inscripción": [
+  "Application",
+  "application",
+  "inscripcion"
+ ],
+ "Ventanilla de formularios": [
+  "Forms desk",
+  "forms-desk",
+  "ventanilla-de-formularios"
+ ],
+ "Estaciones del día": [
+  "Today's stations",
+  "today-s-stations",
+  "estaciones-del-dia"
+ ],
+ "Estaciones": [
+  "Stations",
+  "stations",
+  "estaciones"
+ ],
+ "Recorrido": [
+  "Steps",
+  "steps",
+  "recorrido"
+ ],
+ "Historial": [
+  "History",
+  "history",
+  "historial"
+ ],
+ "Disciplina": [
+  "Behavior",
+  "behavior",
+  "disciplina"
+ ],
+ "Ficha de disciplina": [
+  "Behavior record",
+  "behavior-record",
+  "ficha-de-disciplina"
+ ],
+ "Situaciones por grupos": [
+  "Incidents by group",
+  "incidents-by-group",
+  "situaciones-por-grupos"
+ ],
+ "Ordinales": [
+  "School rules",
+  "school-rules",
+  "ordinales"
+ ],
+ "Ajustes de convivencia": [
+  "School life settings",
+  "school-life-settings",
+  "ajustes-de-convivencia"
+ ],
+ "Convivencia": [
+  "School life",
+  "school-life",
+  "convivencia"
+ ],
+ "Convivencia en cifras": [
+  "School life in numbers",
+  "school-life-in-numbers",
+  "convivencia-en-cifras"
+ ],
+ "Caso de convivencia": [
+  "School life case",
+  "school-life-case",
+  "caso-de-convivencia"
+ ],
+ "Comité de convivencia": [
+  "School life committee",
+  "school-life-committee",
+  "comite-de-convivencia"
+ ],
+ "Sesión del comité": [
+  "Committee meeting",
+  "committee-meeting",
+  "sesion-del-comite"
+ ],
+ "Acta del comité": [
+  "Committee minutes",
+  "committee-minutes",
+  "acta-del-comite"
+ ],
+ "Planilla de comportamiento": [
+  "Behavior sheet",
+  "behavior-sheet",
+  "planilla-de-comportamiento"
+ ],
+ "Asistencias": [
+  "Attendance",
+  "attendance",
+  "asistencias"
+ ],
+ "Asistencia": [
+  "Attendance",
+  "attendance",
+  "asistencia"
+ ],
+ "Asistencia en un vistazo": [
+  "Attendance at a glance",
+  "attendance-at-a-glance",
+  "asistencia-en-un-vistazo"
+ ],
+ "Asistencia a clases": [
+  "Class attendance",
+  "class-attendance",
+  "asistencia-a-clases"
+ ],
+ "Asistencia al colegio": [
+  "School attendance",
+  "school-attendance",
+  "asistencia-al-colegio"
+ ],
+ "Inasistencias por alumno": [
+  "Absences by student",
+  "absences-by-student",
+  "inasistencias-por-alumno"
+ ],
+ "Faltas al colegio": [
+  "School absences",
+  "school-absences",
+  "faltas-al-colegio"
+ ],
+ "Entrada y salida": [
+  "Arrival and pickup",
+  "arrival-and-pickup",
+  "entrada-y-salida"
+ ],
+ "Control de entrada": [
+  "Arrival check",
+  "arrival-check",
+  "control-de-entrada"
+ ],
+ "Novedades de uniforme": [
+  "Uniform notes",
+  "uniform-notes",
+  "novedades-de-uniforme"
+ ],
+ "Fallas de uniforme": [
+  "Uniform notes",
+  "uniform-notes",
+  "fallas-de-uniforme"
+ ],
+ "Alerta temprana": [
+  "Early alert",
+  "early-alert",
+  "alerta-temprana"
+ ],
+ "Observador del grupo": [
+  "Group behavior log",
+  "group-behavior-log",
+  "observador-del-grupo"
+ ],
+ "Observador periodo del grupo": [
+  "Group behavior log by term",
+  "group-behavior-log-by-term",
+  "observador-periodo-del-grupo"
+ ],
+ "Citación al acudiente": [
+  "Parent meeting notice",
+  "parent-meeting-notice",
+  "citacion-al-acudiente"
+ ],
+ "Aviso al acudiente": [
+  "Notice to parents",
+  "notice-to-parents",
+  "aviso-al-acudiente"
+ ],
+ "Listado SIUCE": [
+  "SIUCE list",
+  "siuce-list",
+  "listado-siuce"
+ ],
+ "Compromisos": [
+  "Commitments",
+  "commitments",
+  "compromisos"
+ ],
+ "Mis compromisos": [
+  "My commitments",
+  "my-commitments",
+  "mis-compromisos"
+ ],
+ "Compromisos académicos": [
+  "Academic commitments",
+  "academic-commitments",
+  "compromisos-academicos"
+ ],
+ "Compromiso académico": [
+  "Academic commitment",
+  "academic-commitment",
+  "compromiso-academico"
+ ],
+ "Plantilla del compromiso": [
+  "Commitment template",
+  "commitment-template",
+  "plantilla-del-compromiso"
+ ],
+ "Aula": [
+  "Classroom",
+  "classroom",
+  "aula"
+ ],
+ "Actividades": [
+  "Activities",
+  "activities",
+  "actividades"
+ ],
+ "Preguntas": [
+  "Questions",
+  "questions",
+  "preguntas"
+ ],
+ "Responder": [
+  "Answer",
+  "answer",
+  "responder"
+ ],
+ "Entregas": [
+  "Submitted work",
+  "submitted-work",
+  "entregas"
+ ],
+ "Resultados": [
+  "Results",
+  "results",
+  "resultados"
+ ],
+ "Mis respuestas": [
+  "My answers",
+  "my-answers",
+  "mis-respuestas"
+ ],
+ "Banco de preguntas": [
+  "Question bank",
+  "question-bank",
+  "banco-de-preguntas"
+ ],
+ "Mi día": [
+  "My day",
+  "my-day",
+  "mi-dia"
+ ],
+ "Biblioteca": [
+  "Library",
+  "library",
+  "biblioteca"
+ ],
+ "Curso": [
+  "Course",
+  "course",
+  "curso"
+ ],
+ "Lección": [
+  "Lesson",
+  "lesson",
+  "leccion"
+ ],
+ "English Quest": [
+  "English Quest",
+  "english-quest",
+  "english-quest"
+ ],
+ "Juegos": [
+  "Games",
+  "games",
+  "juegos"
+ ],
+ "Juego": [
+  "Game",
+  "game",
+  "juego"
+ ],
+ "Rachas del curso": [
+  "Class streaks",
+  "class-streaks",
+  "rachas-del-curso"
+ ],
+ "Racha de mi curso": [
+  "My class streak",
+  "my-class-streak",
+  "racha-de-mi-curso"
+ ],
+ "Racha": [
+  "Streak",
+  "streak",
+  "racha"
+ ],
+ "Pendientes": [
+  "To do",
+  "to-do",
+  "pendientes"
+ ],
+ "Proponer con IA": [
+  "Suggest with AI",
+  "suggest-with-ai",
+  "proponer-con-ia"
+ ],
+ "Uso de la IA": [
+  "AI usage",
+  "ai-usage",
+  "uso-de-la-ia"
+ ],
+ "Referencias": [
+  "Reference",
+  "reference",
+  "referencias"
+ ],
+ "Niveles": [
+  "School levels",
+  "school-levels",
+  "niveles"
+ ],
+ "Grados": [
+  "Grade levels",
+  "grade-levels",
+  "grados"
+ ],
+ "Grupos": [
+  "Groups",
+  "groups",
+  "grupos"
+ ],
+ "Áreas": [
+  "Subject areas",
+  "subject-areas",
+  "areas"
+ ],
+ "Materias": [
+  "Subjects",
+  "subjects",
+  "materias"
+ ],
+ "Frases": [
+  "Comments",
+  "comments",
+  "frases"
+ ],
+ "Frases del boletín": [
+  "Report card comments",
+  "report-card-comments",
+  "frases-del-boletin"
+ ],
+ "Ciudades": [
+  "Cities",
+  "cities",
+  "ciudades"
+ ],
+ "Horario": [
+  "Schedule",
+  "schedule",
+  "horario"
+ ],
+ "El horario del colegio": [
+  "School schedule",
+  "school-schedule",
+  "el-horario-del-colegio"
+ ],
+ "Cuadrar el horario": [
+  "Build the schedule",
+  "build-the-schedule",
+  "cuadrar-el-horario"
+ ],
+ "Versión del horario": [
+  "Schedule version",
+  "schedule-version",
+  "version-del-horario"
+ ],
+ "Programa de horarios": [
+  "Schedule program",
+  "schedule-program",
+  "programa-de-horarios"
+ ],
+ "Calendario": [
+  "Calendar",
+  "calendar",
+  "calendario"
+ ],
+ "Reuniones": [
+  "Meetings",
+  "meetings",
+  "reuniones"
+ ],
+ "Minuta": [
+  "Minutes",
+  "minutes",
+  "minuta"
+ ],
+ "Orientación": [
+  "Counseling",
+  "counseling",
+  "orientacion"
+ ],
+ "Bandeja de orientación": [
+  "Counseling inbox",
+  "counseling-inbox",
+  "bandeja-de-orientacion"
+ ],
+ "Informe de orientación": [
+  "Counseling report",
+  "counseling-report",
+  "informe-de-orientacion"
+ ],
+ "Expediente de orientación": [
+  "Counseling file",
+  "counseling-file",
+  "expediente-de-orientacion"
+ ],
+ "Mis remisiones a orientación": [
+  "My counseling referrals",
+  "my-counseling-referrals",
+  "mis-remisiones-a-orientacion"
+ ],
+ "Ruta de inclusión": [
+  "Inclusion path",
+  "inclusion-path",
+  "ruta-de-inclusion"
+ ],
+ "Ficha de inclusión": [
+  "Inclusion profile",
+  "inclusion-profile",
+  "ficha-de-inclusion"
+ ],
+ "Responsables": [
+  "People in charge",
+  "people-in-charge",
+  "responsables"
+ ],
+ "Enfermería": [
+  "Nurse's office",
+  "nurse-s-office",
+  "enfermeria"
+ ],
+ "Enfermería · Hoy": [
+  "Nurse's office today",
+  "nurse-s-office-today",
+  "enfermeria-hoy"
+ ],
+ "Botiquín": [
+  "First aid kit",
+  "first-aid-kit",
+  "botiquin"
+ ],
+ "Ficha de salud": [
+  "Health record",
+  "health-record",
+  "ficha-de-salud"
+ ],
+ "Informes y accidentes": [
+  "Reports and accidents",
+  "reports-and-accidents",
+  "informes-y-accidentes"
+ ],
+ "Informes de enfermería": [
+  "Nurse's reports",
+  "nurse-s-reports",
+  "informes-de-enfermeria"
+ ],
+ "Servicios": [
+  "Services",
+  "services",
+  "servicios"
+ ],
+ "Restaurante escolar": [
+  "School cafeteria",
+  "school-cafeteria",
+  "restaurante-escolar"
+ ],
+ "Transporte escolar": [
+  "School transportation",
+  "school-transportation",
+  "transporte-escolar"
+ ],
+ "PQRS": [
+  "Requests and complaints",
+  "requests-and-complaints",
+  "pqrs"
+ ],
+ "Bandeja de PQRS": [
+  "Requests inbox",
+  "requests-inbox",
+  "bandeja-de-pqrs"
+ ],
+ "Responsables de PQRS": [
+  "Requests team",
+  "requests-team",
+  "responsables-de-pqrs"
+ ],
+ "Radicar una PQRS": [
+  "Send a request",
+  "send-a-request",
+  "radicar-una-pqrs"
+ ],
+ "Pedidos de cambio": [
+  "Change requests",
+  "change-requests",
+  "pedidos-de-cambio"
+ ],
+ "Cartera": [
+  "Payments",
+  "payments",
+  "cartera"
+ ],
+ "Cartera simple": [
+  "Simple payments",
+  "simple-payments",
+  "cartera-simple"
+ ],
+ "Estado de cuenta": [
+  "Account statement",
+  "account-statement",
+  "estado-de-cuenta"
+ ],
+ "Pagos en línea": [
+  "Online payments",
+  "online-payments",
+  "pagos-en-linea"
+ ],
+ "Cómo pagar": [
+  "How to pay",
+  "how-to-pay",
+  "como-pagar"
+ ],
+ "Lo que falta por pagar": [
+  "Balance due",
+  "balance-due",
+  "lo-que-falta-por-pagar"
+ ],
+ "Recibo": [
+  "Receipt",
+  "receipt",
+  "recibo"
+ ],
+ "Recibos": [
+  "Receipts",
+  "receipts",
+  "recibos"
+ ],
+ "Acuerdo de pago": [
+  "Payment plan",
+  "payment-plan",
+  "acuerdo-de-pago"
+ ],
+ "Informes": [
+  "Reports",
+  "reports",
+  "informes"
+ ],
+ "Estadísticas": [
+  "Statistics",
+  "statistics",
+  "estadisticas"
+ ],
+ "Certificados": [
+  "Certificates",
+  "certificates",
+  "certificados"
+ ],
+ "Certificados de estudio": [
+  "Enrollment certificates",
+  "enrollment-certificates",
+  "certificados-de-estudio"
+ ],
+ "Certificados de todos los años": [
+  "Certificates for all years",
+  "certificates-for-all-years",
+  "certificados-de-todos-los-anos"
+ ],
+ "Constancia de estudio": [
+  "Proof of enrollment",
+  "proof-of-enrollment",
+  "constancia-de-estudio"
+ ],
+ "Constancias del grupo": [
+  "Group proofs of enrollment",
+  "group-proofs-of-enrollment",
+  "constancias-del-grupo"
+ ],
+ "Libro de certificados": [
+  "Certificate log",
+  "certificate-log",
+  "libro-de-certificados"
+ ],
+ "Mapa de calor": [
+  "Heat map",
+  "heat-map",
+  "mapa-de-calor"
+ ],
+ "Tablero del colegio": [
+  "School dashboard",
+  "school-dashboard",
+  "tablero-del-colegio"
+ ],
+ "Tablero del día": [
+  "Today's dashboard",
+  "today-s-dashboard",
+  "tablero-del-dia"
+ ],
+ "Imprimir": [
+  "Print",
+  "print",
+  "imprimir"
+ ],
+ "Configuración": [
+  "Settings",
+  "settings",
+  "configuracion"
+ ],
+ "Configurar": [
+  "Set up",
+  "set-up",
+  "configurar"
+ ],
+ "El colegio": [
+  "Our school",
+  "our-school",
+  "el-colegio"
+ ],
+ "Ficha del colegio": [
+  "School profile",
+  "school-profile",
+  "ficha-del-colegio"
+ ],
+ "Ajustes del año": [
+  "School year settings",
+  "school-year-settings",
+  "ajustes-del-ano"
+ ],
+ "Colores de los docentes": [
+  "Teacher colors",
+  "teacher-colors",
+  "colores-de-los-docentes"
+ ],
+ "Pantalla de entrada": [
+  "Login screen",
+  "login-screen",
+  "pantalla-de-entrada"
+ ],
+ "Tema": [
+  "Theme",
+  "theme",
+  "tema"
+ ],
+ "Publicaciones": [
+  "Posts",
+  "posts",
+  "publicaciones"
+ ],
+ "Muro": [
+  "News",
+  "news",
+  "muro"
+ ],
+ "Notificaciones": [
+  "Notifications",
+  "notifications",
+  "notificaciones"
+ ],
+ "Privacidad": [
+  "Privacy",
+  "privacy",
+  "privacidad"
+ ],
+ "Mensajes": [
+  "Messages",
+  "messages",
+  "mensajes"
+ ],
+ "Auditoría": [
+  "Activity log",
+  "activity-log",
+  "auditoria"
+ ],
+ "Buscar": [
+  "Search",
+  "search",
+  "buscar"
+ ],
+ "Votaciones": [
+  "Elections",
+  "elections",
+  "votaciones"
+ ],
+ "Votar": [
+  "Vote",
+  "vote",
+  "votar"
+ ],
+ "Ya votaste": [
+  "You already voted",
+  "you-already-voted",
+  "ya-votaste"
+ ],
+ "Candidatos": [
+  "Candidates",
+  "candidates",
+  "candidatos"
+ ],
+ "Tarjetones": [
+  "Ballots",
+  "ballots",
+  "tarjetones"
+ ],
+ "Mesas y asistentes": [
+  "Voting tables and helpers",
+  "voting-tables-and-helpers",
+  "mesas-y-asistentes"
+ ],
+ "Mesa de votacion": [
+  "Voting table",
+  "voting-table",
+  "mesa-de-votacion"
+ ],
+ "Auditoria del voto": [
+  "Vote audit",
+  "vote-audit",
+  "auditoria-del-voto"
+ ],
+ "Acta en papel": [
+  "Paper record",
+  "paper-record",
+  "acta-en-papel"
+ ],
+ "Mi racha": [
+  "My streak",
+  "my-streak",
+  "mi-racha"
+ ],
+ "Aprendizaje": [
+  "Learning",
+  "learning",
+  "aprendizaje"
+ ],
+ "Retos en casa": [
+  "Home challenges",
+  "home-challenges",
+  "retos-en-casa"
+ ],
+ "Tarea": [
+  "Homework",
+  "homework",
+  "tarea"
+ ],
+ "Profesores": [
+  "Teachers",
+  "teachers",
+  "profesores"
+ ],
+ "Mamá": [
+  "Mom",
+  "mom",
+  "mama"
+ ],
+ "Papá": [
+  "Dad",
+  "dad",
+  "papa"
+ ],
+ "Amigos": [
+  "Friends",
+  "friends",
+  "amigos"
+ ],
+ "Colegio": [
+  "School",
+  "school",
+  "colegio"
+ ],
+ "Salón": [
+  "Classroom",
+  "classroom",
+  "salon"
+ ],
+ "Fotos": [
+  "Photos",
+  "photos",
+  "fotos"
+ ],
+ "Cerrar sesión": [
+  "Log out",
+  "log-out",
+  "cerrar-sesion"
+ ],
+ "Competencias": [
+  "Skills",
+  "skills",
+  "competencias"
+ ],
+ "Desempeños": [
+  "Performance levels",
+  "performance-levels",
+  "desempenos"
+ ],
+ "Avisos de actividades": [
+  "Activity alerts",
+  "activity-alerts",
+  "avisos-de-actividades"
+ ],
+ "Cerrar el paso": [
+  "Finish this step",
+  "finish-this-step",
+  "cerrar-el-paso"
+ ],
+ "Devolver": [
+  "Send back",
+  "send-back",
+  "devolver"
+ ],
+ "Devuelto": [
+  "Sent back",
+  "sent-back",
+  "devuelto"
+ ],
+ "Listo": [
+  "Done",
+  "done",
+  "listo"
+ ],
+ "Editar situación": [
+  "Edit incident",
+  "edit-incident",
+  "editar-situacion"
+ ],
+ "Nueva situación": [
+  "New incident",
+  "new-incident",
+  "nueva-situacion"
+ ],
+ "El código de la hoja": [
+  "Sheet code",
+  "sheet-code",
+  "el-codigo-de-la-hoja"
+ ],
+ "Pedir una corrección": [
+  "Ask for a correction",
+  "ask-for-a-correction",
+  "pedir-una-correccion"
+ ],
+ "A los que faltan": [
+  "The ones left",
+  "the-ones-left",
+  "a-los-que-faltan"
+ ],
+ "Comida": [
+  "Food",
+  "food",
+  "comida"
+ ],
+ "Siesta": [
+  "Nap",
+  "nap",
+  "siesta"
+ ],
+ "Ánimo": [
+  "Mood",
+  "mood",
+  "animo"
+ ],
+ "Baño": [
+  "Bathroom",
+  "bathroom",
+  "bano"
+ ],
+ "Todo": [
+  "All of it",
+  "all-of-it",
+  "todo"
+ ],
+ "Poco": [
+  "A little",
+  "a-little",
+  "poco"
+ ],
+ "Nada": [
+  "Nothing",
+  "nothing",
+  "nada"
+ ],
+ "No": [
+  "No",
+  "no",
+  "no"
+ ],
+ "Corta": [
+  "Short",
+  "short",
+  "corta"
+ ],
+ "Larga": [
+  "Long",
+  "long",
+  "larga"
+ ],
+ "Feliz": [
+  "Happy",
+  "happy",
+  "feliz"
+ ],
+ "Tranquilo": [
+  "Calm",
+  "calm",
+  "tranquilo"
+ ],
+ "Sensible": [
+  "Sensitive",
+  "sensitive",
+  "sensible"
+ ],
+ "Hoy": [
+  "Today",
+  "today",
+  "hoy"
+ ],
+ "Sin anotar": [
+  "Not noted",
+  "not-noted",
+  "sin-anotar"
+ ],
+ "Poner una foto": [
+  "Add a photo",
+  "add-a-photo",
+  "poner-una-foto"
+ ],
+ "Otra": [
+  "Another one",
+  "another-one",
+  "otra"
+ ],
+ "Enviar": [
+  "Send",
+  "send",
+  "enviar"
+ ],
+ "Todavía no": [
+  "Not yet",
+  "not-yet",
+  "todavia-no"
+ ],
+ "Enviar a las familias": [
+  "Send to the families",
+  "send-to-the-families",
+  "enviar-a-las-familias"
+ ],
+ "Enviar el que está listo": [
+  "Send the one that's ready",
+  "send-the-one-that-s-ready",
+  "enviar-el-que-esta-listo"
+ ],
+ "Alergia": [
+  "Allergy",
+  "allergy",
+  "alergia"
+ ],
+ "Foto": [
+  "Photo",
+  "photo",
+  "foto"
+ ],
+ "Te mandaron un abrazo": [
+  "You got a hug",
+  "you-got-a-hug",
+  "te-mandaron-un-abrazo"
+ ],
+ "El día de": [
+  "The day of",
+  "the-day-of",
+  "el-dia-de"
+ ],
+ "Comió todo": [
+  "Ate everything",
+  "ate-everything",
+  "comio-todo"
+ ],
+ "Comió un poco": [
+  "Ate a little",
+  "ate-a-little",
+  "comio-un-poco"
+ ],
+ "No quiso comer": [
+  "Didn't want to eat",
+  "didn-t-want-to-eat",
+  "no-quiso-comer"
+ ],
+ "No durmió siesta": [
+  "No nap today",
+  "no-nap-today",
+  "no-durmio-siesta"
+ ],
+ "Siesta corta": [
+  "Short nap",
+  "short-nap",
+  "siesta-corta"
+ ],
+ "Siesta larga": [
+  "Long nap",
+  "long-nap",
+  "siesta-larga"
+ ],
+ "Estuvo feliz": [
+  "Was happy",
+  "was-happy",
+  "estuvo-feliz"
+ ],
+ "Estuvo en calma": [
+  "Was calm",
+  "was-calm",
+  "estuvo-en-calma"
+ ],
+ "Estuvo sensible, y lo acompañamos": [
+  "Was sensitive, and we were there for them",
+  "was-sensitive-and-we-were-there-for-them",
+  "estuvo-sensible-y-lo-acompanamos"
+ ],
+ "No fue al baño": [
+  "Didn't go to the bathroom",
+  "didn-t-go-to-the-bathroom",
+  "no-fue-al-bano"
+ ],
+ "Fue una vez al baño": [
+  "Went to the bathroom once",
+  "went-to-the-bathroom-once",
+  "fue-una-vez-al-bano"
+ ],
+ "Tu abrazo ya le llegó": [
+  "Your hug got there",
+  "your-hug-got-there",
+  "tu-abrazo-ya-le-llego"
+ ],
+ "Mandarle un abrazo a su docente": [
+  "Send a hug to the teacher",
+  "send-a-hug-to-the-teacher",
+  "mandarle-un-abrazo-a-su-docente"
+ ],
+ "Su portafolio": [
+  "Their portfolio",
+  "their-portfolio",
+  "su-portafolio"
+ ],
+ "Quién lo recoge": [
+  "Who picks up",
+  "who-picks-up",
+  "quien-lo-recoge"
+ ],
+ "Mi código": [
+  "My code",
+  "my-code",
+  "mi-codigo"
+ ],
+ "Ocultar mi código": [
+  "Hide my code",
+  "hide-my-code",
+  "ocultar-mi-codigo"
+ ],
+ "Cambiar código": [
+  "Change code",
+  "change-code",
+  "cambiar-codigo"
+ ],
+ "Puede recoger": [
+  "Can pick up",
+  "can-pick-up",
+  "puede-recoger"
+ ],
+ "No puede recoger": [
+  "Can't pick up",
+  "can-t-pick-up",
+  "no-puede-recoger"
+ ],
+ "Sin confirmar": [
+  "Not confirmed",
+  "not-confirmed",
+  "sin-confirmar"
+ ],
+ "Enviar código": [
+  "Send code",
+  "send-code",
+  "enviar-codigo"
+ ],
+ "Autorizar a otra persona": [
+  "Authorize someone else",
+  "authorize-someone-else",
+  "autorizar-a-otra-persona"
+ ],
+ "Últimas salidas": [
+  "Recent pickups",
+  "recent-pickups",
+  "ultimas-salidas"
+ ],
+ "Nombre completo": [
+  "Full name",
+  "full-name",
+  "nombre-completo"
+ ],
+ "Documento": [
+  "ID number",
+  "id-number",
+  "documento"
+ ],
+ "Celular": [
+  "Cell phone",
+  "cell-phone",
+  "celular"
+ ],
+ "Qué es del estudiante": [
+  "Relationship to the student",
+  "relationship-to-the-student",
+  "que-es-del-estudiante"
+ ],
+ "Abuela": [
+  "Grandmother",
+  "grandmother",
+  "abuela"
+ ],
+ "Abuelo": [
+  "Grandfather",
+  "grandfather",
+  "abuelo"
+ ],
+ "Tía": [
+  "Aunt",
+  "aunt",
+  "tia"
+ ],
+ "Tío": [
+  "Uncle",
+  "uncle",
+  "tio"
+ ],
+ "Hermana": [
+  "Sister",
+  "sister",
+  "hermana"
+ ],
+ "Hermano": [
+  "Brother",
+  "brother",
+  "hermano"
+ ],
+ "Niñera": [
+  "Nanny",
+  "nanny",
+  "ninera"
+ ],
+ "Transporte": [
+  "School transport",
+  "school-transport",
+  "transporte"
+ ],
+ "Otro": [
+  "Other",
+  "other",
+  "otro"
+ ],
+ "Hasta cuándo": [
+  "Until when",
+  "until-when",
+  "hasta-cuando"
+ ],
+ "Siempre": [
+  "Always",
+  "always",
+  "siempre"
+ ],
+ "Sólo hoy": [
+  "Today only",
+  "today-only",
+  "solo-hoy"
+ ],
+ "Hasta mañana": [
+  "Until tomorrow",
+  "until-tomorrow",
+  "hasta-manana"
+ ],
+ "Hasta un día": [
+  "Until a date",
+  "until-a-date",
+  "hasta-un-dia"
+ ],
+ "Cancelar": [
+  "Cancel",
+  "cancel",
+  "cancelar"
+ ],
+ "Agregar": [
+  "Add",
+  "add",
+  "agregar"
+ ],
+ "Dar permiso": [
+  "Give permission",
+  "give-permission",
+  "dar-permiso"
+ ],
+ "Copiar mensaje": [
+  "Copy message",
+  "copy-message",
+  "copiar-mensaje"
+ ],
+ "Mensaje copiado": [
+  "Message copied",
+  "message-copied",
+  "mensaje-copiado"
+ ],
+ "Descargar imagen": [
+  "Download image",
+  "download-image",
+  "descargar-imagen"
+ ],
+ "Cerrar": [
+  "Close",
+  "close",
+  "cerrar"
+ ],
+ "Reintentar": [
+  "Try again",
+  "try-again",
+  "reintentar"
+ ],
+ "Dejarlo": [
+  "Keep it",
+  "keep-it",
+  "dejarlo"
+ ],
+ "Cambiarlo": [
+  "Change it",
+  "change-it",
+  "cambiarlo"
+ ],
+ "Entrada": [
+  "Arrival",
+  "arrival",
+  "entrada"
+ ],
+ "Salida": [
+  "Pickup",
+  "pickup",
+  "salida"
+ ],
+ "Alumno": [
+  "Student",
+  "student",
+  "alumno"
+ ],
+ "Llegada": [
+  "Arrived",
+  "arrived",
+  "llegada"
+ ],
+ "Novedades y nota": [
+  "Notes",
+  "notes",
+  "novedades-y-nota"
+ ],
+ "Uniforme": [
+  "Uniform",
+  "uniform",
+  "uniforme"
+ ],
+ "Registró": [
+  "Recorded by",
+  "recorded-by",
+  "registro"
+ ],
+ "Tarde": [
+  "Late",
+  "late",
+  "tarde"
+ ],
+ "Sin uniforme": [
+  "No uniform",
+  "no-uniform",
+  "sin-uniforme"
+ ],
+ "Contrario": [
+  "Wrong uniform",
+  "wrong-uniform",
+  "contrario"
+ ],
+ "Incompleto": [
+  "Incomplete",
+  "incomplete",
+  "incompleto"
+ ],
+ "Cabello": [
+  "Hair",
+  "hair",
+  "cabello"
+ ],
+ "Accesorios": [
+  "Accessories",
+  "accessories",
+  "accesorios"
+ ],
+ "Pide situación": [
+  "Needs an incident report",
+  "needs-an-incident-report",
+  "pide-situacion"
+ ],
+ "Crear situación tipo 1": [
+  "Create a type 1 incident",
+  "create-a-type-1-incident",
+  "crear-situacion-tipo-1"
+ ],
+ "Registrar novedad": [
+  "Record a note",
+  "record-a-note",
+  "registrar-novedad"
+ ],
+ "Volver a hoy": [
+  "Back to today",
+  "back-to-today",
+  "volver-a-hoy"
+ ],
+ "Novedad": [
+  "Note",
+  "note",
+  "novedad"
+ ],
+ "Nota": [
+  "Note",
+  "note",
+  "nota"
+ ],
+ "También llegó tarde": [
+  "Also arrived late",
+  "also-arrived-late",
+  "tambien-llego-tarde"
+ ],
+ "Guardar": [
+  "Save",
+  "save",
+  "guardar"
+ ],
+ "¿Quién sale?": [
+  "Who's leaving?",
+  "who-s-leaving",
+  "quien-sale"
+ ],
+ "Busca al estudiante": [
+  "Find the student",
+  "find-the-student",
+  "busca-al-estudiante"
+ ],
+ "O lee el código del acudiente": [
+  "Or scan the guardian's code",
+  "or-scan-the-guardian-s-code",
+  "o-lee-el-codigo-del-acudiente"
+ ],
+ "Entregar": [
+  "Hand over",
+  "hand-over",
+  "entregar"
+ ],
+ "Confirma con la familia antes de entregar": [
+  "Check with the family before handing over",
+  "check-with-the-family-before-handing-over",
+  "confirma-con-la-familia-antes-de-entregar"
+ ],
+ "Llamar": [
+  "Call",
+  "call",
+  "llamar"
+ ],
+ "Copiar": [
+  "Copy",
+  "copy",
+  "copiar"
+ ],
+ "Copiado": [
+  "Copied",
+  "copied",
+  "copiado"
+ ],
+ "Confirmar con la familia": [
+  "Check with the family",
+  "check-with-the-family",
+  "confirmar-con-la-familia"
+ ],
+ "Entregar a alguien que no está en la lista": [
+  "Hand over to someone not on the list",
+  "hand-over-to-someone-not-on-the-list",
+  "entregar-a-alguien-que-no-esta-en-la-lista"
+ ],
+ "Entregar y dejar constancia": [
+  "Hand over and keep a record",
+  "hand-over-and-keep-a-record",
+  "entregar-y-dejar-constancia"
+ ],
+ "Viene otra persona": [
+  "Someone else is coming",
+  "someone-else-is-coming",
+  "viene-otra-persona"
+ ],
+ "Salidas de hoy": [
+  "Today's pickups",
+  "today-s-pickups",
+  "salidas-de-hoy"
+ ],
+ "Salidas del día": [
+  "Pickups of the day",
+  "pickups-of-the-day",
+  "salidas-del-dia"
+ ],
+ "Excepción": [
+  "Exception",
+  "exception",
+  "excepcion"
+ ],
+ "Permiso sin confirmar": [
+  "Permission not confirmed",
+  "permission-not-confirmed",
+  "permiso-sin-confirmar"
+ ],
+ "Tardanza": [
+  "Late arrival",
+  "late-arrival",
+  "tardanza"
+ ],
+ "Tardanzas de hoy": [
+  "Today's late arrivals",
+  "today-s-late-arrivals",
+  "tardanzas-de-hoy"
+ ],
+ "Novedades de hoy": [
+  "Today's notes",
+  "today-s-notes",
+  "novedades-de-hoy"
+ ],
+ "Ver": [
+  "View",
+  "view",
+  "ver"
+ ],
+ "Toca al niño para tomarle la foto.": [
+  "Tap a child to take their photo.",
+  "tap-a-child-to-take-their-photo",
+  "toca-al-nino-para-tomarle-la-foto"
+ ],
+ "Tomar la foto": [
+  "Take the photo",
+  "take-the-photo",
+  "tomar-la-foto"
+ ],
+ "La ve la familia": [
+  "The family can see it",
+  "the-family-can-see-it",
+  "la-ve-la-familia"
+ ],
+ "Guardar en el portafolio": [
+  "Save to the portfolio",
+  "save-to-the-portfolio",
+  "guardar-en-el-portafolio"
+ ],
+ "Ya tiene en el portafolio": [
+  "Already in the portfolio",
+  "already-in-the-portfolio",
+  "ya-tiene-en-el-portafolio"
+ ],
+ "Lecciones para dar clase y para estudiar": [
+  "Lessons to teach and to study",
+  "lessons-to-teach-and-to-study",
+  "lecciones-para-dar-clase-y-para-estudiar"
+ ],
+ "Lecciones": [
+  "Lessons",
+  "lessons",
+  "lecciones"
+ ],
+ "Lo que asigné": [
+  "What I assigned",
+  "what-i-assigned",
+  "lo-que-asigne"
+ ],
+ "Mis cursos": [
+  "My classes",
+  "my-classes",
+  "mis-cursos"
+ ],
+ "Ver sólo mis cursos": [
+  "Show only my classes",
+  "show-only-my-classes",
+  "ver-solo-mis-cursos"
+ ],
+ "Ver toda la Biblioteca": [
+  "Show the whole Library",
+  "show-the-whole-library",
+  "ver-toda-la-biblioteca"
+ ],
+ "Ciencias Económicas y Políticas": [
+  "Economics and Political Science",
+  "economics-and-political-science",
+  "ciencias-economicas-y-politicas"
+ ],
+ "Ciencias Naturales": [
+  "Natural Science",
+  "natural-science",
+  "ciencias-naturales"
+ ],
+ "Ciencias Naturales — Física": [
+  "Natural Science: Physics",
+  "natural-science-physics",
+  "ciencias-naturales-fisica"
+ ],
+ "Ciencias Naturales — Química": [
+  "Natural Science: Chemistry",
+  "natural-science-chemistry",
+  "ciencias-naturales-quimica"
+ ],
+ "Ciencias Sociales": [
+  "Social Studies",
+  "social-studies",
+  "ciencias-sociales"
+ ],
+ "Educación Artística y Cultural": [
+  "Arts and Culture",
+  "arts-and-culture",
+  "educacion-artistica-y-cultural"
+ ],
+ "Educación Religiosa": [
+  "Religious Education",
+  "religious-education",
+  "educacion-religiosa"
+ ],
+ "Filosofía": [
+  "Philosophy",
+  "philosophy",
+  "filosofia"
+ ],
+ "Inglés": [
+  "English",
+  "english",
+  "ingles"
+ ],
+ "Lenguaje": [
+  "Language Arts",
+  "language-arts",
+  "lenguaje"
+ ],
+ "Matemáticas": [
+  "Math",
+  "math",
+  "matematicas"
+ ],
+ "Tecnología e Informática": [
+  "Technology and Computing",
+  "technology-and-computing",
+  "tecnologia-e-informatica"
+ ],
+ "Ética y Valores Humanos": [
+  "Ethics and Values",
+  "ethics-and-values",
+  "etica-y-valores-humanos"
+ ],
+ "Todas": [
+  "All",
+  "all",
+  "todas"
+ ],
+ "Asignadas": [
+  "Assigned",
+  "assigned",
+  "asignadas"
+ ],
+ "Sin asignar": [
+  "Not assigned",
+  "not-assigned",
+  "sin-asignar"
+ ],
+ "En preparación": [
+  "Coming soon",
+  "coming-soon",
+  "en-preparacion"
+ ],
+ "Quitar el filtro": [
+  "Clear the filter",
+  "clear-the-filter",
+  "quitar-el-filtro"
+ ],
+ "Tu docente asignó": [
+  "Your teacher assigned",
+  "your-teacher-assigned",
+  "tu-docente-asigno"
+ ],
+ "Asignadas a tus hijos": [
+  "Assigned to your children",
+  "assigned-to-your-children",
+  "asignadas-a-tus-hijos"
+ ],
+ "Leída · falta practicar": [
+  "Read · practice left",
+  "read-practice-left",
+  "leida-falta-practicar"
+ ],
+ "Terminada": [
+  "Finished",
+  "finished",
+  "terminada"
+ ],
+ "Sin empezar": [
+  "Not started",
+  "not-started",
+  "sin-empezar"
+ ],
+ "Clase": [
+  "Class",
+  "class",
+  "clase"
+ ],
+ "Abrir la lección": [
+  "Open the lesson",
+  "open-the-lesson",
+  "abrir-la-leccion"
+ ],
+ "Quitar": [
+  "Remove",
+  "remove",
+  "quitar"
+ ],
+ "Estudiada": [
+  "Studied",
+  "studied",
+  "estudiada"
+ ],
+ "Sin abrir": [
+  "Not opened",
+  "not-opened",
+  "sin-abrir"
+ ],
+ "Practicada": [
+  "Practiced",
+  "practiced",
+  "practicada"
+ ],
+ "Esta lección todavía no está abierta": [
+  "This lesson isn't open yet",
+  "this-lesson-isn-t-open-yet",
+  "esta-leccion-todavia-no-esta-abierta"
+ ],
+ "Ir a la Biblioteca": [
+  "Go to the Library",
+  "go-to-the-library",
+  "ir-a-la-biblioteca"
+ ],
+ "La lección no cargó": [
+  "The lesson didn't load",
+  "the-lesson-didn-t-load",
+  "la-leccion-no-cargo"
+ ],
+ "Volver al curso": [
+  "Back to the course",
+  "back-to-the-course",
+  "volver-al-curso"
+ ],
+ "Leer en voz alta": [
+  "Read aloud",
+  "read-aloud",
+  "leer-en-voz-alta"
+ ],
+ "Mascota": [
+  "Mascot",
+  "mascot",
+  "mascota"
+ ],
+ "Guía del docente": [
+  "Teacher's guide",
+  "teacher-s-guide",
+  "guia-del-docente"
+ ],
+ "Asignar a clases": [
+  "Assign to classes",
+  "assign-to-classes",
+  "asignar-a-clases"
+ ],
+ "Proyectar": [
+  "Project on screen",
+  "project-on-screen",
+  "proyectar"
+ ],
+ "Para qué": [
+  "What for",
+  "what-for",
+  "para-que"
+ ],
+ "Explicación": [
+  "Explanation",
+  "explanation",
+  "explicacion"
+ ],
+ "Práctica": [
+  "Practice",
+  "practice",
+  "practica"
+ ],
+ "Retos": [
+  "Challenges",
+  "challenges",
+  "retos"
+ ],
+ "Cierre": [
+  "Wrap-up",
+  "wrap-up",
+  "cierre"
+ ],
+ "Seguir donde iba": [
+  "Continue where I left off",
+  "continue-where-i-left-off",
+  "seguir-donde-iba"
+ ],
+ "Al terminar podrás": [
+  "When you finish you'll be able to",
+  "when-you-finish-you-ll-be-able-to",
+  "al-terminar-podras"
+ ],
+ "Antes conviene saber": [
+  "Good to know first",
+  "good-to-know-first",
+  "antes-conviene-saber"
+ ],
+ "Crear actividad desde esta lección": [
+  "Create an activity from this lesson",
+  "create-an-activity-from-this-lesson",
+  "crear-actividad-desde-esta-leccion"
+ ],
+ "Crear actividad": [
+  "Create an activity",
+  "create-an-activity",
+  "crear-actividad"
+ ],
+ "Silenciar": [
+  "Mute",
+  "mute",
+  "silenciar"
+ ],
+ "Activar voz": [
+  "Turn on voice",
+  "turn-on-voice",
+  "activar-voz"
+ ],
+ "Salir": [
+  "Exit",
+  "exit",
+  "salir"
+ ],
+ "Escuchar": [
+  "Listen",
+  "listen",
+  "escuchar"
+ ],
+ "Callar": [
+  "Stop talking",
+  "stop-talking",
+  "callar"
+ ],
+ "Siguiente": [
+  "Next",
+  "next",
+  "siguiente"
+ ],
+ "Preguntas para el salón": [
+  "Questions for the classroom",
+  "questions-for-the-classroom",
+  "preguntas-para-el-salon"
+ ],
+ "Errores típicos": [
+  "Common mistakes",
+  "common-mistakes",
+  "errores-tipicos"
+ ],
+ "Tarea sugerida": [
+  "Suggested homework",
+  "suggested-homework",
+  "tarea-sugerida"
+ ],
+ "Ir a la lectura en la lección": [
+  "Go to the reading in the lesson",
+  "go-to-the-reading-in-the-lesson",
+  "ir-a-la-lectura-en-la-leccion"
+ ],
+ "Lo que te llevas": [
+  "What you take away",
+  "what-you-take-away",
+  "lo-que-te-llevas"
+ ],
+ "Vocabulario": [
+  "Vocabulary",
+  "vocabulary",
+  "vocabulario"
+ ],
+ "Literal": [
+  "Literal",
+  "literal",
+  "literal"
+ ],
+ "Inferencial": [
+  "Inferential",
+  "inferential",
+  "inferencial"
+ ],
+ "Crítica": [
+  "Critical",
+  "critical",
+  "critica"
+ ],
+ "Clases": [
+  "Classes",
+  "classes",
+  "clases"
+ ],
+ "Periodo": [
+  "Term",
+  "term",
+  "periodo"
+ ],
+ "Se ve desde": [
+  "Visible from",
+  "visible-from",
+  "se-ve-desde"
+ ],
+ "Respuesta": [
+  "Answer",
+  "answer",
+  "respuesta"
+ ],
+ "Ver la respuesta": [
+  "See the answer",
+  "see-the-answer",
+  "ver-la-respuesta"
+ ],
+ "Mostrar todo": [
+  "Show everything",
+  "show-everything",
+  "mostrar-todo"
+ ],
+ "Comprobar": [
+  "Check",
+  "check",
+  "comprobar"
+ ],
+ "Mostrar la respuesta": [
+  "Show the answer",
+  "show-the-answer",
+  "mostrar-la-respuesta"
+ ],
+ "Empezar de nuevo": [
+  "Start over",
+  "start-over",
+  "empezar-de-nuevo"
+ ],
+ "Escena": [
+  "Scene",
+  "scene",
+  "escena"
+ ],
+ "Jugar aquí": [
+  "Play here",
+  "play-here",
+  "jugar-aqui"
+ ],
+ "Pantalla completa": [
+  "Full screen",
+  "full-screen",
+  "pantalla-completa"
+ ],
+ "Abrir en Juegos": [
+  "Open in Games",
+  "open-in-games",
+  "abrir-en-juegos"
+ ],
+ "Nueva": [
+  "New",
+  "new",
+  "nueva"
+ ],
+ "Cuestionario": [
+  "Quiz",
+  "quiz",
+  "cuestionario"
+ ],
+ "Encuesta": [
+  "Survey",
+  "survey",
+  "encuesta"
+ ],
+ "Reto en casa": [
+  "Home challenge",
+  "home-challenge",
+  "reto-en-casa"
+ ],
+ "Desde el banco de preguntas": [
+  "From the question bank",
+  "from-the-question-bank",
+  "desde-el-banco-de-preguntas"
+ ],
+ "Partir de una anterior": [
+  "Start from an earlier one",
+  "start-from-an-earlier-one",
+  "partir-de-una-anterior"
+ ],
+ "Actividad": [
+  "Activity",
+  "activity",
+  "actividad"
+ ],
+ "Respuestas": [
+  "Answers",
+  "answers",
+  "respuestas"
+ ],
+ "Llega a": [
+  "Goes to",
+  "goes-to",
+  "llega-a"
+ ],
+ "Lo tuyo": [
+  "Yours",
+  "yours",
+  "lo-tuyo"
+ ],
+ "Cierra": [
+  "Closes",
+  "closes",
+  "cierra"
+ ],
+ "Verla": [
+  "View it",
+  "view-it",
+  "verla"
+ ],
+ "Rechazar": [
+  "Reject",
+  "reject",
+  "rechazar"
+ ],
+ "Aprobar": [
+  "Approve",
+  "approve",
+  "aprobar"
+ ],
+ "Te toca a ti": [
+  "Your turn",
+  "your-turn",
+  "te-toca-a-ti"
+ ],
+ "Esta semana": [
+  "This week",
+  "this-week",
+  "esta-semana"
+ ],
+ "Las de antes": [
+  "Earlier ones",
+  "earlier-ones",
+  "las-de-antes"
+ ],
+ "Por qué la rechazas": [
+  "Why you're rejecting it",
+  "why-you-re-rejecting-it",
+  "por-que-la-rechazas"
+ ],
+ "Elegida": [
+  "Chosen",
+  "chosen",
+  "elegida"
+ ],
+ "Elegir": [
+  "Choose",
+  "choose",
+  "elegir"
+ ],
+ "Quitar los filtros": [
+  "Clear the filters",
+  "clear-the-filters",
+  "quitar-los-filtros"
+ ],
+ "Usar el cuestionario completo": [
+  "Use the whole quiz",
+  "use-the-whole-quiz",
+  "usar-el-cuestionario-completo"
+ ],
+ "Quitar todas": [
+  "Remove all",
+  "remove-all",
+  "quitar-todas"
+ ],
+ "Elegir todas": [
+  "Choose all",
+  "choose-all",
+  "elegir-todas"
+ ],
+ "A partir de": [
+  "Based on",
+  "based-on",
+  "a-partir-de"
+ ],
+ "Para quién": [
+  "For whom",
+  "for-whom",
+  "para-quien"
+ ],
+ "Los mismos que la original": [
+  "The same as the original",
+  "the-same-as-the-original",
+  "los-mismos-que-la-original"
+ ],
+ "Una copia por grupo": [
+  "One copy per group",
+  "one-copy-per-group",
+  "una-copia-por-grupo"
+ ],
+ "Para qué clases": [
+  "For which classes",
+  "for-which-classes",
+  "para-que-clases"
+ ],
+ "Título": [
+  "Title",
+  "title",
+  "titulo"
+ ],
+ "Se publica": [
+  "Goes live",
+  "goes-live",
+  "se-publica"
+ ],
+ "Qué se copia": [
+  "What gets copied",
+  "what-gets-copied",
+  "que-se-copia"
+ ],
+ "La nota va a": [
+  "The grade goes to",
+  "the-grade-goes-to",
+  "la-nota-va-a"
+ ],
+ "Editar": [
+  "Edit",
+  "edit",
+  "editar"
+ ],
+ "Duplicar": [
+  "Duplicate",
+  "duplicate",
+  "duplicar"
+ ],
+ "Entregaron": [
+  "Turned in",
+  "turned-in",
+  "entregaron"
+ ],
+ "Sin entregar": [
+  "Not turned in",
+  "not-turned-in",
+  "sin-entregar"
+ ],
+ "Contestadas": [
+  "Answered",
+  "answered",
+  "contestadas"
+ ],
+ "Calificadas": [
+  "Graded",
+  "graded",
+  "calificadas"
+ ],
+ "Su texto": [
+  "Their text",
+  "their-text",
+  "su-texto"
+ ],
+ "Su enlace": [
+  "Their link",
+  "their-link",
+  "su-enlace"
+ ],
+ "Sus retos interactivos": [
+  "Their interactive challenges",
+  "their-interactive-challenges",
+  "sus-retos-interactivos"
+ ],
+ "Tu respuesta a la familia": [
+  "Your reply to the family",
+  "your-reply-to-the-family",
+  "tu-respuesta-a-la-familia"
+ ],
+ "Comentario de vuelta": [
+  "Feedback",
+  "feedback",
+  "comentario-de-vuelta"
+ ],
+ "Responder y seguir": [
+  "Reply and continue",
+  "reply-and-continue",
+  "responder-y-seguir"
+ ],
+ "Guardar y siguiente": [
+  "Save and next",
+  "save-and-next",
+  "guardar-y-siguiente"
+ ],
+ "Hechas": [
+  "Done",
+  "done",
+  "hechas"
+ ],
+ "Tu nota": [
+  "Your grade",
+  "your-grade",
+  "tu-nota"
+ ],
+ "Correctas": [
+  "Correct",
+  "correct",
+  "correctas"
+ ],
+ "correctas": [
+  "correct",
+  "correct",
+  "correctas"
+ ],
+ "Puntos": [
+  "Points",
+  "points",
+  "puntos"
+ ],
+ "puntos": [
+  "points",
+  "points",
+  "puntos"
+ ],
+ "Tiempo": [
+  "Time",
+  "time",
+  "tiempo"
+ ],
+ "te tomó": [
+  "it took you",
+  "it-took-you",
+  "te-tomo"
+ ],
+ "Intentos": [
+  "Attempts",
+  "attempts",
+  "intentos"
+ ],
+ "intentos": [
+  "attempts",
+  "attempts",
+  "intentos"
+ ],
+ "intento": [
+  "attempt",
+  "attempt",
+  "intento"
+ ],
+ "Promedio del grupo": [
+  "Class average",
+  "class-average",
+  "promedio-del-grupo"
+ ],
+ "promedio del grupo": [
+  "class average",
+  "class-average",
+  "promedio-del-grupo"
+ ],
+ "Lo que entregaste": [
+  "What you turned in",
+  "what-you-turned-in",
+  "lo-que-entregaste"
+ ],
+ "Correcta": [
+  "Correct",
+  "correct",
+  "correcta"
+ ],
+ "En parte": [
+  "Partly",
+  "partly",
+  "en-parte"
+ ],
+ "Incorrecta": [
+  "Wrong",
+  "wrong",
+  "incorrecta"
+ ],
+ "Así quedó tu reto": [
+  "Here's your challenge",
+  "here-s-your-challenge",
+  "asi-quedo-tu-reto"
+ ],
+ "Tu respuesta": [
+  "Your answer",
+  "your-answer",
+  "tu-respuesta"
+ ],
+ "Respuesta correcta": [
+  "Right answer",
+  "right-answer",
+  "respuesta-correcta"
+ ],
+ "Error típico": [
+  "Common mistake",
+  "common-mistake",
+  "error-tipico"
+ ],
+ "Para quién y cuándo": [
+  "Who and when",
+  "who-and-when",
+  "para-quien-y-cuando"
+ ],
+ "Qué hay que hacer": [
+  "What to do",
+  "what-to-do",
+  "que-hay-que-hacer"
+ ],
+ "Revisar y publicar": [
+  "Review and publish",
+  "review-and-publish",
+  "revisar-y-publicar"
+ ],
+ "Guardar borrador": [
+  "Save draft",
+  "save-draft",
+  "guardar-borrador"
+ ],
+ "Seguir": [
+  "Continue",
+  "continue",
+  "seguir"
+ ],
+ "Qué es": [
+  "What it is",
+  "what-it-is",
+  "que-es"
+ ],
+ "Ideas listas, por edad": [
+  "Ready-made ideas, by age",
+  "ready-made-ideas-by-age",
+  "ideas-listas-por-edad"
+ ],
+ "Ocultar": [
+  "Hide",
+  "hide",
+  "ocultar"
+ ],
+ "Ver ideas": [
+  "See ideas",
+  "see-ideas",
+  "ver-ideas"
+ ],
+ "Instrucciones": [
+  "Instructions",
+  "instructions",
+  "instrucciones"
+ ],
+ "Mi clase": [
+  "My class",
+  "my-class",
+  "mi-clase"
+ ],
+ "Un grupo": [
+  "One group",
+  "one-group",
+  "un-grupo"
+ ],
+ "Varios grupos o grados": [
+  "Several groups or grades",
+  "several-groups-or-grades",
+  "varios-grupos-o-grados"
+ ],
+ "Todo el colegio": [
+  "The whole school",
+  "the-whole-school",
+  "todo-el-colegio"
+ ],
+ "El personal": [
+  "The staff",
+  "the-staff",
+  "el-personal"
+ ],
+ "La clase": [
+  "The class",
+  "the-class",
+  "la-clase"
+ ],
+ "El grupo": [
+  "The group",
+  "the-group",
+  "el-grupo"
+ ],
+ "Grados enteros": [
+  "Whole grades",
+  "whole-grades",
+  "grados-enteros"
+ ],
+ "Y grupos sueltos": [
+  "And single groups",
+  "and-single-groups",
+  "y-grupos-sueltos"
+ ],
+ "A quién del personal": [
+  "Which staff members",
+  "which-staff-members",
+  "a-quien-del-personal"
+ ],
+ "Todo el personal": [
+  "All staff",
+  "all-staff",
+  "todo-el-personal"
+ ],
+ "Directivos": [
+  "Administrators",
+  "administrators",
+  "directivos"
+ ],
+ "Quién responde": [
+  "Who answers",
+  "who-answers",
+  "quien-responde"
+ ],
+ "Acudientes oficiales": [
+  "Official guardians",
+  "official-guardians",
+  "acudientes-oficiales"
+ ],
+ "Los dos": [
+  "Both",
+  "both",
+  "los-dos"
+ ],
+ "Una vez por cada hijo": [
+  "Once for each child",
+  "once-for-each-child",
+  "una-vez-por-cada-hijo"
+ ],
+ "Una sola vez": [
+  "Just once",
+  "just-once",
+  "una-sola-vez"
+ ],
+ "Cuándo": [
+  "When",
+  "when",
+  "cuando"
+ ],
+ "Cómo entregan": [
+  "How they turn it in",
+  "how-they-turn-it-in",
+  "como-entregan"
+ ],
+ "Texto": [
+  "Text",
+  "text",
+  "texto"
+ ],
+ "Una foto": [
+  "A photo",
+  "a-photo",
+  "una-foto"
+ ],
+ "Un archivo": [
+  "A file",
+  "a-file",
+  "un-archivo"
+ ],
+ "Un enlace": [
+  "A link",
+  "a-link",
+  "un-enlace"
+ ],
+ "Cómo se responde": [
+  "How to answer",
+  "how-to-answer",
+  "como-se-responde"
+ ],
+ "Las respuestas correctas se ven": [
+  "Right answers are shown",
+  "right-answers-are-shown",
+  "las-respuestas-correctas-se-ven"
+ ],
+ "Al enviar": [
+  "On submit",
+  "on-submit",
+  "al-enviar"
+ ],
+ "Cuando cierre": [
+  "When it closes",
+  "when-it-closes",
+  "cuando-cierre"
+ ],
+ "Nunca": [
+  "Never",
+  "never",
+  "nunca"
+ ],
+ "Nota sobre": [
+  "Graded out of",
+  "graded-out-of",
+  "nota-sobre"
+ ],
+ "En qué logro": [
+  "Which goal",
+  "which-goal",
+  "en-que-logro"
+ ],
+ "Cuánto pesa en el logro": [
+  "Weight in the goal",
+  "weight-in-the-goal",
+  "cuanto-pesa-en-el-logro"
+ ],
+ "Quién ve las respuestas": [
+  "Who sees the answers",
+  "who-sees-the-answers",
+  "quien-ve-las-respuestas"
+ ],
+ "Con nombre": [
+  "With names",
+  "with-names",
+  "con-nombre"
+ ],
+ "Anónima, sabiendo quién falta": [
+  "Anonymous, but showing who's missing",
+  "anonymous-but-showing-who-s-missing",
+  "anonima-sabiendo-quien-falta"
+ ],
+ "Anónima del todo": [
+  "Fully anonymous",
+  "fully-anonymous",
+  "anonima-del-todo"
+ ],
+ "Avisos": [
+  "Alerts",
+  "alerts",
+  "avisos"
+ ],
+ "Avisar al publicar": [
+  "Notify when published",
+  "notify-when-published",
+  "avisar-al-publicar"
+ ],
+ "Recordar 24 h antes del cierre": [
+  "Remind 24 hours before closing",
+  "remind-24-hours-before-closing",
+  "recordar-24-h-antes-del-cierre"
+ ],
+ "Mostrar en el calendario": [
+  "Show on the calendar",
+  "show-on-the-calendar",
+  "mostrar-en-el-calendario"
+ ],
+ "Le llega a": [
+  "Goes to",
+  "goes-to",
+  "le-llega-a"
+ ],
+ "Así se ve el aviso": [
+  "Here's the alert",
+  "here-s-the-alert",
+  "asi-se-ve-el-aviso"
+ ],
+ "Probarla": [
+  "Try it",
+  "try-it",
+  "probarla"
+ ],
+ "Añadir pregunta": [
+  "Add a question",
+  "add-a-question",
+  "anadir-pregunta"
+ ],
+ "Opción única": [
+  "Single choice",
+  "single-choice",
+  "opcion-unica"
+ ],
+ "Varias opciones": [
+  "Multiple choice",
+  "multiple-choice",
+  "varias-opciones"
+ ],
+ "Respuesta corta": [
+  "Short answer",
+  "short-answer",
+  "respuesta-corta"
+ ],
+ "Párrafo": [
+  "Paragraph",
+  "paragraph",
+  "parrafo"
+ ],
+ "Escala 1 a 5": [
+  "Scale from 1 to 5",
+  "scale-from-1-to-5",
+  "escala-1-a-5"
+ ],
+ "Sí / No": [
+  "Yes or no",
+  "yes-or-no",
+  "si-no"
+ ],
+ "Elegir entre imágenes": [
+  "Pick an image",
+  "pick-an-image",
+  "elegir-entre-imagenes"
+ ],
+ "Video de YouTube": [
+  "YouTube video",
+  "youtube-video",
+  "video-de-youtube"
+ ],
+ "Subir archivo o foto": [
+  "Upload a file or photo",
+  "upload-a-file-or-photo",
+  "subir-archivo-o-foto"
+ ],
+ "Fecha": [
+  "Date",
+  "date",
+  "fecha"
+ ],
+ "Sección (página nueva)": [
+  "Section (new page)",
+  "section-new-page",
+  "seccion-pagina-nueva"
+ ],
+ "Traer del banco": [
+  "Bring from the bank",
+  "bring-from-the-bank",
+  "traer-del-banco"
+ ],
+ "Obligatoria": [
+  "Required",
+  "required",
+  "obligatoria"
+ ],
+ "Enunciado": [
+  "Question text",
+  "question-text",
+  "enunciado"
+ ],
+ "Ayuda": [
+  "Help",
+  "help",
+  "ayuda"
+ ],
+ "Enlace de YouTube": [
+  "YouTube link",
+  "youtube-link",
+  "enlace-de-youtube"
+ ],
+ "Empieza en": [
+  "Starts at",
+  "starts-at",
+  "empieza-en"
+ ],
+ "Termina en": [
+  "Ends at",
+  "ends-at",
+  "termina-en"
+ ],
+ "Enlace": [
+  "Link",
+  "link",
+  "enlace"
+ ],
+ "Respuestas aceptadas": [
+  "Accepted answers",
+  "accepted-answers",
+  "respuestas-aceptadas"
+ ],
+ "Imágenes para elegir": [
+  "Images to choose from",
+  "images-to-choose-from",
+  "imagenes-para-elegir"
+ ],
+ "Opciones": [
+  "Options",
+  "options",
+  "opciones"
+ ],
+ "Barajar el orden": [
+  "Shuffle the order",
+  "shuffle-the-order",
+  "barajar-el-orden"
+ ],
+ "Mostrar sólo si": [
+  "Show only if",
+  "show-only-if",
+  "mostrar-solo-si"
+ ],
+ "Una pregunta": [
+  "One question",
+  "one-question",
+  "una-pregunta"
+ ],
+ "Varias": [
+  "Several",
+  "several",
+  "varias"
+ ],
+ "Cuántas": [
+  "How many",
+  "how-many",
+  "cuantas"
+ ],
+ "Tipos": [
+  "Types",
+  "types",
+  "tipos"
+ ],
+ "Al azar": [
+  "Random",
+  "random",
+  "al-azar"
+ ],
+ "Dificultad": [
+  "Difficulty",
+  "difficulty",
+  "dificultad"
+ ],
+ "Fácil": [
+  "Easy",
+  "easy",
+  "facil"
+ ],
+ "Media": [
+  "Medium",
+  "medium",
+  "media"
+ ],
+ "Difícil": [
+  "Hard",
+  "hard",
+  "dificil"
+ ],
+ "Mezcla": [
+  "Mixed",
+  "mixed",
+  "mezcla"
+ ],
+ "Indicaciones": [
+  "Directions",
+  "directions",
+  "indicaciones"
+ ],
+ "Pensando…": [
+  "Thinking…",
+  "thinking",
+  "pensando"
+ ],
+ "Proponer otras": [
+  "Suggest others",
+  "suggest-others",
+  "proponer-otras"
+ ],
+ "Mejorarla conversando": [
+  "Improve it by chatting",
+  "improve-it-by-chatting",
+  "mejorarla-conversando"
+ ],
+ "Editar a mano": [
+  "Edit by hand",
+  "edit-by-hand",
+  "editar-a-mano"
+ ],
+ "Descartar": [
+  "Discard",
+  "discard",
+  "descartar"
+ ],
+ "Volver a actividades": [
+  "Back to activities",
+  "back-to-activities",
+  "volver-a-actividades"
+ ],
+ "Ver mis respuestas": [
+  "See my answers",
+  "see-my-answers",
+  "ver-mis-respuestas"
+ ],
+ "¡Listo, gracias!": [
+  "Done, thank you!",
+  "done-thank-you",
+  "listo-gracias"
+ ],
+ "Ya la respondiste": [
+  "You already answered it",
+  "you-already-answered-it",
+  "ya-la-respondiste"
+ ],
+ "¡Entregada!": [
+  "Turned in!",
+  "turned-in",
+  "entregada"
+ ],
+ "Cambiar la entrega": [
+  "Change what you turned in",
+  "change-what-you-turned-in",
+  "cambiar-la-entrega"
+ ],
+ "Tu entrega": [
+  "Your work",
+  "your-work",
+  "tu-entrega"
+ ],
+ "Elegir o tomar una foto": [
+  "Choose or take a photo",
+  "choose-or-take-a-photo",
+  "elegir-o-tomar-una-foto"
+ ],
+ "Anterior": [
+  "Previous",
+  "previous",
+  "anterior"
+ ],
+ "Volver a entregar": [
+  "Turn in again",
+  "turn-in-again",
+  "volver-a-entregar"
+ ],
+ "Enviar respuestas": [
+  "Send answers",
+  "send-answers",
+  "enviar-respuestas"
+ ],
+ "Cambiar lo compartido": [
+  "Change what's shared",
+  "change-what-s-shared",
+  "cambiar-lo-compartido"
+ ],
+ "Compartir los resultados": [
+  "Share the results",
+  "share-the-results",
+  "compartir-los-resultados"
+ ],
+ "Todos": [
+  "Everyone",
+  "everyone",
+  "todos"
+ ],
+ "Respondieron": [
+  "Answered",
+  "answered",
+  "respondieron"
+ ],
+ "Faltan": [
+  "Missing",
+  "missing",
+  "faltan"
+ ],
+ "Faltan, por grupo": [
+  "Missing, by group",
+  "missing-by-group",
+  "faltan-por-grupo"
+ ],
+ "Promedio": [
+  "Average",
+  "average",
+  "promedio"
+ ],
+ "Aprobaron": [
+  "Passed",
+  "passed",
+  "aprobaron"
+ ],
+ "Reprobaron": [
+  "Failed",
+  "failed",
+  "reprobaron"
+ ],
+ "Recordar a todos": [
+  "Remind everyone",
+  "remind-everyone",
+  "recordar-a-todos"
+ ],
+ "Participación por grado": [
+  "Participation by grade",
+  "participation-by-grade",
+  "participacion-por-grado"
+ ],
+ "Participación por grupo": [
+  "Participation by group",
+  "participation-by-group",
+  "participacion-por-grupo"
+ ],
+ "Con quién": [
+  "With whom",
+  "with-whom",
+  "con-quien"
+ ],
+ "Qué preguntas": [
+  "Which questions",
+  "which-questions",
+  "que-preguntas"
+ ],
+ "Quienes respondieron": [
+  "Those who answered",
+  "those-who-answered",
+  "quienes-respondieron"
+ ],
+ "Todos a quienes les llegó": [
+  "Everyone who received it",
+  "everyone-who-received-it",
+  "todos-a-quienes-les-llego"
+ ],
+ "Vence hoy": [
+  "Due today",
+  "due-today",
+  "vence-hoy"
+ ],
+ "Más adelante": [
+  "Later",
+  "later",
+  "mas-adelante"
+ ],
+ "Sin fecha de cierre": [
+  "No due date",
+  "no-due-date",
+  "sin-fecha-de-cierre"
+ ],
+ "Entregadas y respondidas": [
+  "Turned in and answered",
+  "turned-in-and-answered",
+  "entregadas-y-respondidas"
+ ],
+ "Cerraron sin respuesta": [
+  "Closed without an answer",
+  "closed-without-an-answer",
+  "cerraron-sin-respuesta"
+ ],
+ "No tienes actividades pendientes.": [
+  "You have nothing to do.",
+  "you-have-nothing-to-do",
+  "no-tienes-actividades-pendientes"
+ ],
+ "Todavía no has respondido ni entregado ninguna actividad.": [
+  "You haven't answered or turned in any activity yet.",
+  "you-haven-t-answered-or-turned-in-any-activity-yet",
+  "todavia-no-has-respondido-ni-entregado-ninguna-actividad"
+ ],
+ "No hay avisos de actividades.": [
+  "No activity alerts.",
+  "no-activity-alerts",
+  "no-hay-avisos-de-actividades"
+ ],
+ "Atrás": [
+  "Back",
+  "back",
+  "atras"
+ ],
+ "Empezar": [
+  "Start",
+  "start",
+  "empezar"
+ ],
+ "Sólo las que fallé": [
+  "Only the ones I missed",
+  "only-the-ones-i-missed",
+  "solo-las-que-falle"
+ ],
+ "Intentarlo otra vez": [
+  "Try again",
+  "try-again",
+  "intentarlo-otra-vez"
+ ],
+ "Lo que dijo el docente": [
+  "What the teacher said",
+  "what-the-teacher-said",
+  "lo-que-dijo-el-docente"
+ ],
+ "Resultados del grupo": [
+  "Class results",
+  "class-results",
+  "resultados-del-grupo"
+ ],
+ "Cerrar la asignatura": [
+  "Close the subject",
+  "close-the-subject",
+  "cerrar-la-asignatura"
+ ],
+ "Reabrir": [
+  "Reopen",
+  "reopen",
+  "reabrir"
+ ],
+ "Cerrarla ya": [
+  "Close it now",
+  "close-it-now",
+  "cerrarla-ya"
+ ],
+ "Hoja en papel": [
+  "Paper sheet",
+  "paper-sheet",
+  "hoja-en-papel"
+ ],
+ "Todo lo perdido del grupo": [
+  "Everything the group is failing",
+  "everything-the-group-is-failing",
+  "todo-lo-perdido-del-grupo"
+ ],
+ "Sin agrupar": [
+  "Ungrouped",
+  "ungrouped",
+  "sin-agrupar"
+ ],
+ "Desempeño": [
+  "Performance level",
+  "performance-level",
+  "desempeno"
+ ],
+ "Títulos": [
+  "Titles",
+  "titles",
+  "titulos"
+ ],
+ "Ausencias": [
+  "Absences",
+  "absences",
+  "ausencias"
+ ],
+ "Barra del total": [
+  "Total bar",
+  "total-bar",
+  "barra-del-total"
+ ],
+ "Nombre fijo": [
+  "Pinned name",
+  "pinned-name",
+  "nombre-fijo"
+ ],
+ "Tab vertical": [
+  "Tab goes down",
+  "tab-goes-down",
+  "tab-vertical"
+ ],
+ "Valor": [
+  "Value",
+  "value",
+  "valor"
+ ],
+ "Total": [
+  "Total",
+  "total",
+  "total"
+ ],
+ "Pierden": [
+  "Failing",
+  "failing",
+  "pierden"
+ ],
+ "Total sobre lo evaluado": [
+  "Total over what's graded",
+  "total-over-what-s-graded",
+  "total-sobre-lo-evaluado"
+ ],
+ "Definitiva": [
+  "Final grade",
+  "final-grade",
+  "definitiva"
+ ],
+ "Celda seleccionada": [
+  "Selected cell",
+  "selected-cell",
+  "celda-seleccionada"
+ ],
+ "Por unidad": [
+  "By unit",
+  "by-unit",
+  "por-unidad"
+ ],
+ "Faltas del periodo": [
+  "Absences this term",
+  "absences-this-term",
+  "faltas-del-periodo"
+ ],
+ "Nivelar": [
+  "Make-up",
+  "make-up",
+  "nivelar"
+ ],
+ "Marcar días": [
+  "Mark days",
+  "mark-days",
+  "marcar-dias"
+ ],
+ "Ver y editar frases": [
+  "See and edit phrases",
+  "see-and-edit-phrases",
+  "ver-y-editar-frases"
+ ],
+ "Cada frase en orden lleva": [
+  "Each phrase in order gets",
+  "each-phrase-in-order-gets",
+  "cada-frase-en-orden-lleva"
+ ],
+ "Varias notas": [
+  "Several grades",
+  "several-grades",
+  "varias-notas"
+ ],
+ "Una nota": [
+  "One grade",
+  "one-grade",
+  "una-nota"
+ ],
+ "Respuestas con voz": [
+  "Spoken replies",
+  "spoken-replies",
+  "respuestas-con-voz"
+ ],
+ "Pitidos": [
+  "Beeps",
+  "beeps",
+  "pitidos"
+ ],
+ "Leer el nombre": [
+  "Read the name",
+  "read-the-name",
+  "leer-el-nombre"
+ ],
+ "Quedan notas sin guardar": [
+  "Some grades aren't saved",
+  "some-grades-aren-t-saved",
+  "quedan-notas-sin-guardar"
+ ],
+ "Seguir aquí": [
+  "Stay here",
+  "stay-here",
+  "seguir-aqui"
+ ],
+ "Salir sin guardar": [
+  "Leave without saving",
+  "leave-without-saving",
+  "salir-sin-guardar"
+ ],
+ "A todos": [
+  "To everyone",
+  "to-everyone",
+  "a-todos"
+ ],
+ "Aplicar": [
+  "Apply",
+  "apply",
+  "aplicar"
+ ],
+ "Todo guardado": [
+  "All saved",
+  "all-saved",
+  "todo-guardado"
+ ],
+ "Asistencias a la institución": [
+  "School attendance",
+  "school-attendance",
+  "asistencias-a-la-institucion"
+ ],
+ "Ver clases": [
+  "Show classes",
+  "show-classes",
+  "ver-clases"
+ ],
+ "Ver institución": [
+  "Show school",
+  "show-school",
+  "ver-institucion"
+ ],
+ "Ausencias a CLASES": [
+  "Class absences",
+  "class-absences",
+  "ausencias-a-clases"
+ ],
+ "Tardanzas a CLASES": [
+  "Class late arrivals",
+  "class-late-arrivals",
+  "tardanzas-a-clases"
+ ],
+ "Ausencias a la institución": [
+  "School absences",
+  "school-absences",
+  "ausencias-a-la-institucion"
+ ],
+ "Tardanzas a la institución": [
+  "School late arrivals",
+  "school-late-arrivals",
+  "tardanzas-a-la-institucion"
+ ],
+ "Tardanzas": [
+  "Late arrivals",
+  "late-arrivals",
+  "tardanzas"
+ ],
+ "Faltó el día": [
+  "Absent all day",
+  "absent-all-day",
+  "falto-el-dia"
+ ],
+ "Cambiar": [
+  "Change",
+  "change",
+  "cambiar"
+ ],
+ "Anotar aquí": [
+  "Write it here",
+  "write-it-here",
+  "anotar-aqui"
+ ],
+ "Ver la ficha": [
+  "See the record",
+  "see-the-record",
+  "ver-la-ficha"
+ ],
+ "Comportamiento": [
+  "Behavior",
+  "behavior",
+  "comportamiento"
+ ],
+ "Filtrar alumnos": [
+  "Filter students",
+  "filter-students",
+  "filtrar-alumnos"
+ ],
+ "Frases del catálogo": [
+  "Catalog phrases",
+  "catalog-phrases",
+  "frases-del-catalogo"
+ ],
+ "Compromiso familiar": [
+  "Family commitment",
+  "family-commitment",
+  "compromiso-familiar"
+ ],
+ "Libro rojo": [
+  "Red book",
+  "red-book",
+  "libro-rojo"
+ ],
+ "Acuerdos": [
+  "Agreements",
+  "agreements",
+  "acuerdos"
+ ],
+ "Configuración de mi cuenta": [
+  "Account settings",
+  "account-settings",
+  "configuracion-de-mi-cuenta"
+ ],
+ "Mis imágenes": [
+  "My pictures",
+  "my-pictures",
+  "mis-imagenes"
+ ],
+ "Aspecto e idioma": [
+  "Look and language",
+  "look-and-language",
+  "aspecto-e-idioma"
+ ],
+ "Ver como otro usuario…": [
+  "View as another user",
+  "view-as-another-user",
+  "ver-como-otro-usuario"
+ ],
+ "Volver a mi cuenta": [
+  "Back to my account",
+  "back-to-my-account",
+  "volver-a-mi-cuenta"
+ ],
+ "Año lectivo": [
+  "School year",
+  "school-year",
+  "ano-lectivo"
+ ],
+ "en curso": [
+  "current",
+  "current",
+  "en-curso"
+ ],
+ "Marcar todo como leído": [
+  "Mark all as read",
+  "mark-all-as-read",
+  "marcar-todo-como-leido"
+ ],
+ "Favoritos": [
+  "Favorites",
+  "favorites",
+  "favoritos"
+ ],
+ "Buscador mágico…": [
+  "Magic search",
+  "magic-search",
+  "buscador-magico"
+ ],
+ "Ajustes": [
+  "Settings",
+  "settings",
+  "ajustes"
+ ],
+ "Banco y pagos en línea": [
+  "Bank and online payments",
+  "bank-and-online-payments",
+  "banco-y-pagos-en-linea"
+ ],
+ "Caja del día": [
+  "Today's cash",
+  "today-s-cash",
+  "caja-del-dia"
+ ],
+ "Cobranza": [
+  "Collections",
+  "collections",
+  "cobranza"
+ ],
+ "Día a día": [
+  "Day to day",
+  "day-to-day",
+  "dia-a-dia"
+ ],
+ "Estados de cuenta": [
+  "Account statements",
+  "account-statements",
+  "estados-de-cuenta"
+ ],
+ "Generar cobros": [
+  "Create charges",
+  "create-charges",
+  "generar-cobros"
+ ],
+ "Resumen": [
+  "Summary",
+  "summary",
+  "resumen"
+ ],
+ "Tarifas y descuentos": [
+  "Fees and discounts",
+  "fees-and-discounts",
+  "tarifas-y-descuentos"
+ ],
+ "Una vez al año": [
+  "Once a year",
+  "once-a-year",
+  "una-vez-al-ano"
+ ],
+ "Una vez al mes": [
+  "Once a month",
+  "once-a-month",
+  "una-vez-al-mes"
+ ],
+ "Volver al panel": [
+  "Back to the dashboard",
+  "back-to-the-dashboard",
+  "volver-al-panel"
+ ]
+}

@@ -336,6 +336,18 @@ class Interruptores {
   static const bool porteria =
       bool.fromEnvironment('PORTERIA', defaultValue: true);
 
+  /// Primera infancia (17 dic 2026): la salida en la portería, «Quién lo
+  /// recoge» de la familia y el portafolio del docente. Ver
+  /// myvc_front/docs/planes/PLAN-BELEN-CAMPESTRE.md.
+  ///
+  /// Espera al despliegue de `8myvc`: `routes/api/infancia.php` y la migración
+  /// `2026_12_16_200000_primera_infancia` corrida en los colegios —sin ella
+  /// `recogida/*`, `porteria/salida*` y `aprendizaje/*` revientan—. Encendido
+  /// porque la app sale a la tienda después de ese despliegue; para una
+  /// versión antes de él, `--dart-define=INFANCIA=false`.
+  static const bool infancia =
+      bool.fromEnvironment('INFANCIA', defaultValue: true);
+
   /// Las PQRS del acudiente —radicar, seguir el plazo, leer la respuesta y
   /// contestar la encuesta— y su aviso (Joseth, 9 oct 2026). Ver `docs/pqrs.md`.
   ///

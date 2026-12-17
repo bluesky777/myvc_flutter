@@ -159,6 +159,7 @@ class _ColaDeEstacionScreenState extends State<ColaDeEstacionScreen> {
       appBar: AppBar(
         title: TituloPantalla(
           titulo: widget.estacion.nombre,
+          esDato: true,
           subtitulo: _subtitulo(),
           conFlecha: true,
         ),

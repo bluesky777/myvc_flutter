@@ -1,3 +1,4 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:myvc_flutter/Http/Server.dart';
 import 'package:myvc_flutter/Utils/PreferenciasSesion.dart';
@@ -9,7 +10,52 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('la sesión que sobrevive a recargar', () {
-    setUp(() => SharedPreferences.setMockInitialValues({}));
+    setUp(() {
+      SharedPreferences.setMockInitialValues({});
+      FlutterSecureStorage.setMockInitialValues({});
+    });
+
+    test('el token va al llavero, no a SharedPreferences', () async {
+      await SesionGuardada.guardar(
+        token: '568|abc',
+        servidor: 'https://lalvirtual.edu.co',
+        usuario: '{"username":"pgomez"}',
+        local: false,
+      );
+
+      final preferences = await SharedPreferences.getInstance();
+      expect(preferences.getString(SesionGuardada.claveToken), isNull);
+      expect(await const FlutterSecureStorage()
+          .read(key: SesionGuardada.claveToken), '568|abc');
+    });
+
+    test('un token de antes del llavero se muda sin cerrar la sesión',
+        () async {
+      SharedPreferences.setMockInitialValues({
+        SesionGuardada.claveToken: '568|abc',
+        SesionGuardada.claveServidor: 'https://lalvirtual.edu.co',
+        SesionGuardada.claveUsuario: '{"username":"pgomez"}',
+      });
+
+      final leida = await SesionGuardada.leer();
+
+      expect(leida!.token, '568|abc');
+      final preferences = await SharedPreferences.getInstance();
+      expect(preferences.getString(SesionGuardada.claveToken), isNull,
+          reason: 'en claro no queda');
+      expect(await const FlutterSecureStorage()
+          .read(key: SesionGuardada.claveToken), '568|abc');
+    });
+
+    test('un token huérfano en el llavero se borra', () async {
+      // En iOS el llavero sobrevive a desinstalar; SharedPreferences, no.
+      FlutterSecureStorage.setMockInitialValues(
+          {SesionGuardada.claveToken: '568|abc'});
+
+      expect(await SesionGuardada.leer(), isNull);
+      expect(await const FlutterSecureStorage()
+          .read(key: SesionGuardada.claveToken), isNull);
+    });
 
     test('se guarda con su servidor y se vuelve a leer', () async {
       await SesionGuardada.guardar(

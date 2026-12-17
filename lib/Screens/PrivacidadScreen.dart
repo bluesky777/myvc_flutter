@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:myvc_flutter/Menu/PantallaConMenu.dart';
 import 'package:myvc_flutter/Utils/Analitica.dart';
+import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 
 /// Los ajustes de privacidad de este teléfono.
 ///
@@ -63,7 +64,7 @@ class _PrivacidadScreenState extends State<PrivacidadScreen> {
       pantalla: Scaffold(
         backgroundColor: const Color(0xFFF4F5F7),
         appBar: AppBar(
-          title: const Text('Privacidad'),
+          title: const TituloPantalla.sencillo('Privacidad'),
           leading: IconButton(
             icon: const Icon(Icons.menu),
             onPressed: () => _drawerController.toggle!(),

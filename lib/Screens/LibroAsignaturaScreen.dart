@@ -224,6 +224,7 @@ class _LibroAsignaturaScreenState extends State<LibroAsignaturaScreen> {
         appBar: AppBar(
           title: TituloPantalla(
             titulo: widget.asignatura.materia,
+            esDato: true,
             subtitulo: widget.asignatura.nombreGrupo,
           ),
           actions: [

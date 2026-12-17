@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myvc_flutter/Widgets/BarraContexto.dart';
 import 'package:myvc_flutter/Widgets/LogoDelColegio.dart';
+import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 
 /// La barra de arriba de las pantallas que cuelgan del menú.
 ///
@@ -72,7 +73,7 @@ class BarraPlegable extends StatelessWidget {
           title: Row(
             children: [
               if (conLogo) const LogoDelColegio(),
-              Flexible(child: Text(titulo, overflow: TextOverflow.ellipsis)),
+              Flexible(child: TituloPantalla.sencillo(titulo)),
             ],
           ),
           leading: alAbrirMenu == null

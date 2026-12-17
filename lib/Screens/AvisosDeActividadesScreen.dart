@@ -4,6 +4,8 @@ import 'package:myvc_flutter/Http/Server.dart';
 import 'package:myvc_flutter/Models/ActividadModel.dart';
 import 'package:myvc_flutter/Utils/EstiloActividades.dart';
 import 'package:myvc_flutter/Utils/FechaServidor.dart';
+import 'package:myvc_flutter/Widgets/PalabraBilingue.dart';
+import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 
 /// La campana de actividades: los avisos de los últimos 60 días
 /// (`GET act/avisos`, tanda 5).
@@ -61,8 +63,8 @@ class _AvisosDeActividadesScreenState extends State<AvisosDeActividadesScreen> {
       backgroundColor: EstiloActividades.fondo,
       appBar: AppBar(
         backgroundColor: EstiloActividades.fondo,
-        title:
-            const Text('Avisos de actividades', style: TextStyle(fontSize: 17)),
+        title: const TituloPantalla.sencillo('Avisos de actividades',
+            estilo: TextStyle(fontSize: 17)),
       ),
       body: avisos == null
           ? Center(
@@ -77,8 +79,9 @@ class _AvisosDeActividadesScreenState extends State<AvisosDeActividadesScreen> {
               ? const Center(
                   child: Padding(
                     padding: EdgeInsets.all(32),
-                    child: Text('No hay avisos de actividades.',
-                        style: TextStyle(color: EstiloActividades.tintaSuave)),
+                    child: TextoBilingue('No hay avisos de actividades.',
+                        alineacion: TextAlign.center,
+                        estilo: TextStyle(color: EstiloActividades.tintaSuave)),
                   ),
                 )
               : ListView.separated(

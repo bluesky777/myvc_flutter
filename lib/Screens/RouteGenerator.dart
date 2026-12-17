@@ -24,6 +24,8 @@ import 'package:myvc_flutter/Utils/VersionMinima.dart';
 import 'package:myvc_flutter/Screens/AsistenciaClaseScreen.dart';
 import 'package:myvc_flutter/Screens/ConfiguracionScreen.dart';
 import 'package:myvc_flutter/Screens/DisciplinaGrupoScreen.dart';
+import 'package:myvc_flutter/Screens/MiDiaScreen.dart';
+import 'package:myvc_flutter/Screens/PortafolioScreen.dart';
 import 'package:myvc_flutter/Screens/FaltasAlumnoScreen.dart';
 import 'package:myvc_flutter/Screens/MiPerfilScreen.dart';
 import 'package:myvc_flutter/Models/PorteriaModel.dart';
@@ -182,6 +184,12 @@ class RouteGenerator {
       // situaciones y los uniformes se abren con push directo: reciben modelos
       // ya cargados y devuelven el alumno recalculado, y por una ruta con
       // nombre eso viaja como `Object?` y hay que creerse el tipo al bajarlo.
+      case '/mi-dia':
+        return MaterialPageRoute(
+            settings: settings, builder: (context) => const MiDiaScreen());
+      case '/portafolio':
+        return MaterialPageRoute(
+            settings: settings, builder: (context) => const PortafolioScreen());
       case '/disciplina':
         return MaterialPageRoute(
             settings: settings, builder: (context) => DisciplinaGrupoScreen());

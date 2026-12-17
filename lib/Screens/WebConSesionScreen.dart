@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:myvc_flutter/Http/AuthService.dart';
 import 'package:myvc_flutter/Http/Server.dart';
+import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 /// Una página de la web (app2, `<colegio>/up2/…`) dentro de la app, con la
@@ -111,7 +112,7 @@ class _WebConSesionScreenState extends State<WebConSesionScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(widget.titulo),
+          title: TituloPantalla.sencillo(widget.titulo),
           leading: IconButton(
             icon: const Icon(Icons.close),
             tooltip: 'Cerrar',

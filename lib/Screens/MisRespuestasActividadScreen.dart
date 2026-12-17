@@ -7,6 +7,8 @@ import 'package:myvc_flutter/Http/Server.dart';
 import 'package:myvc_flutter/Models/ActividadModel.dart';
 import 'package:myvc_flutter/Screens/ResponderActividadScreen.dart';
 import 'package:myvc_flutter/Utils/EstiloActividades.dart';
+import 'package:myvc_flutter/Widgets/PalabraBilingue.dart';
+import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Lo que respondí o entregué, y los resultados que se compartieron.
@@ -116,8 +118,9 @@ class _MisRespuestasActividadScreenState
       backgroundColor: EstiloActividades.fondo,
       appBar: AppBar(
         backgroundColor: EstiloActividades.fondo,
-        title: Text(quien == null ? 'Mis respuestas' : 'Respuestas · $quien',
-            style: const TextStyle(fontSize: 17)),
+        title: TituloPantalla.sencillo(
+            quien == null ? 'Mis respuestas' : 'Respuestas · $quien',
+            estilo: const TextStyle(fontSize: 17)),
       ),
       body: _cuerpo(),
     );
@@ -273,8 +276,8 @@ class _MisRespuestasActividadScreenState
             Text(cifra,
                 style:
                     const TextStyle(fontSize: 18, fontWeight: FontWeight.w500)),
-            Text(rotulo,
-                style: const TextStyle(
+            TextoBilingue(rotulo,
+                estilo: const TextStyle(
                     fontSize: 12, color: EstiloActividades.tintaApagada)),
           ],
         ),
@@ -312,8 +315,13 @@ class _MisRespuestasActividadScreenState
           padding: const EdgeInsets.only(bottom: 10),
           child: SegmentedButton<bool>(
             segments: const [
-              ButtonSegment(value: false, label: Text('Todas')),
-              ButtonSegment(value: true, label: Text('Sólo las que fallé')),
+              ButtonSegment(
+                  value: false,
+                  label: TextoBilingue('Todas', alineacion: TextAlign.center)),
+              ButtonSegment(
+                  value: true,
+                  label: TextoBilingue('Sólo las que fallé',
+                      alineacion: TextAlign.center)),
             ],
             selected: {_soloFalladas},
             showSelectedIcon: false,
@@ -331,7 +339,7 @@ class _MisRespuestasActividadScreenState
                   builder: (_) => ResponderActividadScreen(
                       fila: widget.fila ?? d.actividad)),
             ),
-            child: const Text('Intentarlo otra vez'),
+            child: const TextoBilingue('Intentarlo otra vez'),
           ),
         ),
     ];
@@ -468,8 +476,9 @@ class _MisRespuestasActividadScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('LO QUE ENTREGASTE',
-                style: TextStyle(
+            const TextoBilingue('Lo que entregaste',
+                mayusculas: true,
+                estilo: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                     letterSpacing: .8,
@@ -538,8 +547,9 @@ class _MisRespuestasActividadScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('LO QUE DIJO EL DOCENTE',
-                style: TextStyle(
+            const TextoBilingue('Lo que dijo el docente',
+                mayusculas: true,
+                estilo: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                     letterSpacing: .8,
@@ -573,8 +583,14 @@ class _MisRespuestasActividadScreenState
           padding: const EdgeInsets.only(bottom: 12),
           child: SegmentedButton<bool>(
             segments: const [
-              ButtonSegment(value: true, label: Text('Resultados del grupo')),
-              ButtonSegment(value: false, label: Text('Mis respuestas')),
+              ButtonSegment(
+                  value: true,
+                  label: TextoBilingue('Resultados del grupo',
+                      alineacion: TextAlign.center)),
+              ButtonSegment(
+                  value: false,
+                  label: TextoBilingue('Mis respuestas',
+                      alineacion: TextAlign.center)),
             ],
             selected: {_verGrupo},
             showSelectedIcon: false,

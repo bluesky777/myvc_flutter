@@ -8,6 +8,7 @@ import 'package:myvc_flutter/Menu/PantallaConMenu.dart';
 import 'package:myvc_flutter/Screens/FichaDisciplinaScreen.dart';
 import 'package:myvc_flutter/Utils/ContextoAcademico.dart';
 import 'package:myvc_flutter/Widgets/SelectorAcudido.dart';
+import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 
 /// La ficha de disciplina propia: la del alumno, o la de uno de los acudidos.
 ///
@@ -171,7 +172,7 @@ class _MiDisciplinaScreenState extends State<MiDisciplinaScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF4F5F7),
       appBar: AppBar(
-        title: const Text('Disciplina'),
+        title: const TituloPantalla.sencillo('Disciplina'),
         leading: IconButton(
           icon: const Icon(Icons.menu),
           onPressed: _abrirMenu,

@@ -19,6 +19,7 @@ import 'package:myvc_flutter/Utils/ContextoAcademico.dart';
 import 'package:myvc_flutter/Utils/GruposDelUsuario.dart';
 import 'package:myvc_flutter/Utils/TextoPlano.dart';
 import 'package:myvc_flutter/Widgets/AvatarPersona.dart';
+import 'package:myvc_flutter/Widgets/PalabraBilingue.dart';
 import 'package:myvc_flutter/Widgets/SelectorGrupo.dart';
 import 'package:myvc_flutter/Widgets/BarraPlegable.dart';
 import 'package:myvc_flutter/constantes.dart';
@@ -312,7 +313,7 @@ class _DisciplinaGrupoScreenState extends State<DisciplinaGrupoScreen> {
             Text(error ?? 'No hay grupos que mirar.',
                 textAlign: TextAlign.center),
             const SizedBox(height: 16),
-            ElevatedButton(onPressed: _arrancar, child: Text('Reintentar')),
+            ElevatedButton(onPressed: _arrancar, child: TextoBilingue('Reintentar')),
           ],
         ),
       ),
@@ -472,12 +473,14 @@ class _DisciplinaGrupoScreenState extends State<DisciplinaGrupoScreen> {
               _Contador(
                 icono: Icons.checkroom_outlined,
                 rotulo: 'Uniforme',
+                fijo: true,
                 cuantos: alumno.cuantosUniformes(periodo),
                 alTocar: () => _abrirUniformes(alumno, periodo),
               ),
               _Contador(
                 icono: Icons.schedule_outlined,
                 rotulo: 'Tardanzas',
+                fijo: true,
                 color: kColorTardanza,
                 cuantos: alumno.cuantasFaltas(periodo, TipoFalta.tardanza),
                 alTocar: () => _abrirFaltas(alumno),
@@ -485,6 +488,7 @@ class _DisciplinaGrupoScreenState extends State<DisciplinaGrupoScreen> {
               _Contador(
                 icono: Icons.event_busy_outlined,
                 rotulo: 'Ausencias',
+                fijo: true,
                 color: kColorAusencia,
                 cuantos: alumno.cuantasFaltas(periodo, TipoFalta.ausencia),
                 alTocar: () => _abrirFaltas(alumno),
@@ -503,12 +507,12 @@ class _DisciplinaGrupoScreenState extends State<DisciplinaGrupoScreen> {
               TextButton.icon(
                 onPressed: () => _crearSituacion(alumno, periodo),
                 icon: Icon(Icons.add, size: 18),
-                label: Text('Anotar aquí'),
+                label: TextoBilingue('Anotar aquí'),
               ),
               const Spacer(),
               TextButton(
                 onPressed: () => _abrirFicha(alumno, periodo),
-                child: Text('Ver la ficha'),
+                child: TextoBilingue('Ver la ficha'),
               ),
             ],
           ),
@@ -704,9 +708,14 @@ class _Contador extends StatelessWidget {
     required this.alTocar,
     this.icono,
     this.color,
+    this.fijo = false,
   });
 
   final String rotulo;
+
+  /// Un rótulo de la app, que se traduce. Los de las situaciones los pone el
+  /// colegio y se quedan como están.
+  final bool fijo;
   final int cuantos;
   final VoidCallback alTocar;
   final IconData? icono;
@@ -736,10 +745,18 @@ class _Contador extends StatelessWidget {
               Icon(icono, size: 15, color: hay ? tono : Colors.black38),
               const SizedBox(width: 5),
             ],
-            Text(
-              rotulo,
-              style: TextStyle(fontSize: 12, color: Colors.black87),
-            ),
+            // Chip apretado: en «Primeras palabras», sólo el inglés.
+            if (fijo)
+              TextoBilingue(
+                rotulo,
+                conEspanol: false,
+                estilo: TextStyle(fontSize: 12, color: Colors.black87),
+              )
+            else
+              Text(
+                rotulo,
+                style: TextStyle(fontSize: 12, color: Colors.black87),
+              ),
             const SizedBox(width: 6),
             Text(
               '$cuantos',

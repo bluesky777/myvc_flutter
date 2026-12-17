@@ -12,6 +12,7 @@ import 'package:myvc_flutter/Screens/ResponderActividadScreen.dart';
 import 'package:myvc_flutter/Utils/Avisos.dart';
 import 'package:myvc_flutter/Utils/EstiloActividades.dart';
 import 'package:myvc_flutter/Utils/FechaServidor.dart';
+import 'package:myvc_flutter/Widgets/PalabraBilingue.dart';
 import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 
 /// Las actividades del alumno y del acudiente: pendientes y hechas.
@@ -276,7 +277,7 @@ class _ActividadesScreenState extends State<ActividadesScreen> {
             children: [
               Text(_error!, textAlign: TextAlign.center),
               const SizedBox(height: 12),
-              TextButton(onPressed: _cargar, child: const Text('Reintentar')),
+              TextButton(onPressed: _cargar, child: const TextoBilingue('Reintentar')),
             ],
           ),
         ),
@@ -304,9 +305,10 @@ class _ActividadesScreenState extends State<ActividadesScreen> {
                       for (final (nombre, filas) in grupos) ...[
                         Padding(
                           padding: const EdgeInsets.fromLTRB(4, 14, 4, 6),
-                          child: Text(
-                            nombre.toUpperCase(),
-                            style: const TextStyle(
+                          child: TextoBilingue(
+                            nombre,
+                            mayusculas: true,
+                            estilo: const TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
                               letterSpacing: .8,
@@ -408,7 +410,9 @@ class _ActividadesScreenState extends State<ActividadesScreen> {
   }
 
   Widget _pestanas(int nPendientes) {
-    Widget pestana(String texto, bool elegida, VoidCallback alTocar) =>
+    // 36 de alto: sólo el inglés, sin el español debajo.
+    Widget pestana(String texto, bool elegida, VoidCallback alTocar,
+            {String sufijo = ''}) =>
         Expanded(
           child: Semantics(
             selected: elegida,
@@ -432,8 +436,10 @@ class _ActividadesScreenState extends State<ActividadesScreen> {
                         ]
                       : null,
                 ),
-                child: Text(texto,
-                    style: TextStyle(
+                child: TextoBilingue(texto,
+                    sufijo: sufijo,
+                    conEspanol: false,
+                    estilo: TextStyle(
                       fontSize: 13.5,
                       fontWeight: elegida ? FontWeight.w700 : FontWeight.w400,
                       color: elegida
@@ -453,8 +459,9 @@ class _ActividadesScreenState extends State<ActividadesScreen> {
       ),
       child: Row(
         children: [
-          pestana(nPendientes > 0 ? 'Pendientes · $nPendientes' : 'Pendientes',
-              !_verHechas, () => setState(() => _verHechas = false)),
+          pestana('Pendientes', !_verHechas,
+              () => setState(() => _verHechas = false),
+              sufijo: nPendientes > 0 ? ' · $nPendientes' : ''),
           pestana(
               'Hechas', _verHechas, () => setState(() => _verHechas = true)),
         ],
@@ -518,12 +525,12 @@ class _ActividadesScreenState extends State<ActividadesScreen> {
             color: EstiloActividades.tintaApagada,
           ),
           const SizedBox(height: 12),
-          Text(
+          TextoBilingue(
             _verHechas
                 ? 'Todavía no has respondido ni entregado ninguna actividad.'
                 : 'No tienes actividades pendientes.',
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: EstiloActividades.tintaSuave),
+            alineacion: TextAlign.center,
+            estilo: const TextStyle(color: EstiloActividades.tintaSuave),
           ),
         ],
       ),

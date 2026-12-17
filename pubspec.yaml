@@ -50,6 +50,9 @@ dependencies:
   device_info_plus: ^13.2.0
   webview_flutter: ^4.14.1
   flutter_tts: ^4.2.5
+  # Las voces grabadas de «Primeras palabras» (assets/bilingue). No just_audio: en Android trae
+  # ExoPlayer entero, y éste usa el reproductor del sistema. Ver VozBilingue.
+  audioplayers: ^6.8.1
   # Portería (9 oct 2026): leer el carné con la cámara. Joseth revirtió ese día la decisión del
   # 20 sep de no meter escáner: el precio es que «Cámara» sale en la ficha de Play. El paquete ya
   # declara la cámara como NO obligatoria, y el AndroidManifest lo repite con el autoenfoque, para
@@ -57,6 +60,8 @@ dependencies:
   mobile_scanner: ^7.4.2
   # El QR del carné en la app del alumno y del acudiente. Sólo dibuja: no pide ningún permiso.
   qr_flutter: ^4.1.0
+  flutter_secure_storage: ^11.2.0
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:
@@ -86,6 +91,9 @@ flutter:
   assets:
     - assets/images/
     - assets/retos/
+    - assets/bilingue/
+    - assets/bilingue/en/
+    - assets/bilingue/es/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.

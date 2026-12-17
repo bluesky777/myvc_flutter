@@ -254,6 +254,7 @@ class _FaltasAlumnoScreenState extends State<FaltasAlumnoScreen> {
             Expanded(
               child: TituloPantalla(
                 titulo: widget.args.nombre,
+                esDato: true,
                 // Qué se está mirando de este alumno: son tres pantallas que
                 // se abren con su cara arriba y sin esto se distinguen solo
                 // por lo que hay debajo.

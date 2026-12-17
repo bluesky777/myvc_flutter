@@ -6,7 +6,9 @@ import 'package:myvc_flutter/Http/MuroApi.dart';
 import 'package:myvc_flutter/Http/Server.dart';
 import 'package:myvc_flutter/Menu/PantallaConMenu.dart';
 import 'package:myvc_flutter/Utils/EstiloActividades.dart';
+import 'package:myvc_flutter/Utils/Interruptores.dart';
 import 'package:myvc_flutter/Widgets/AvatarPersona.dart';
+import 'package:myvc_flutter/Widgets/QuienLoRecoge.dart';
 import 'package:myvc_flutter/Widgets/SelectorAcudido.dart';
 import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 
@@ -254,6 +256,13 @@ class _DatosDeMiHijoScreenState extends State<DatosDeMiHijoScreen> {
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
           _cabecera(d),
+          if (AuthService.user.esAcudiente && Interruptores.infancia)
+            QuienLoRecoge(
+              key: ValueKey(d.alumnoId),
+              server: server,
+              alumnoId: d.alumnoId,
+              alumno: acudido?.nombreCompleto ?? '',
+            ),
           if (d.pendientes.isNotEmpty) ...[
             const SizedBox(height: 12),
             _TarjetaDePendientes(datos: d),

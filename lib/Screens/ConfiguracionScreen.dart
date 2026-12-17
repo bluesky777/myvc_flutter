@@ -10,6 +10,7 @@ import 'package:myvc_flutter/Utils/FechaServidor.dart';
 import 'package:myvc_flutter/Widgets/ControlOcupado.dart';
 import 'package:myvc_flutter/constantes.dart';
 import 'package:myvc_flutter/Utils/Analitica.dart';
+import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 
 /// Cómo está configurado el colegio: se ve todo y se edita lo que cambia a
 /// menudo.
@@ -122,7 +123,7 @@ class _ConfiguracionScreenState extends State<ConfiguracionScreen> {
       pantalla: Scaffold(
         backgroundColor: const Color(0xFFF4F5F7),
         appBar: AppBar(
-          title: const Text('Configuración'),
+          title: const TituloPantalla.sencillo('Configuración'),
           leading: IconButton(
             icon: const Icon(Icons.menu),
             onPressed: () => _drawerController.toggle!(),

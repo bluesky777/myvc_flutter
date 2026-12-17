@@ -12,6 +12,7 @@ import 'package:myvc_flutter/Http/Server.dart';
 import 'package:myvc_flutter/Utils/ContextoAcademico.dart';
 import 'package:myvc_flutter/Utils/VersionMinima.dart';
 import 'package:myvc_flutter/Utils/HorarioDeHoy.dart';
+import 'package:myvc_flutter/Utils/Idioma.dart';
 import 'package:myvc_flutter/Utils/JsonBackend.dart';
 import 'package:myvc_flutter/Utils/MuroEnMemoria.dart';
 import 'package:myvc_flutter/Utils/VerificacionSesion.dart';
@@ -93,6 +94,11 @@ class LoginController implements LoginBaseController {
       AuthService.user.username = username;
       debugPrint('No se pudo leer el contexto del usuario: $err');
     }
+
+    // El idioma de los títulos de esta persona: lo de este teléfono antes de la
+    // primera pantalla, y lo del servidor cuando llegue. Ver Idioma.
+    await Idioma.instancia.recordar();
+    unawaited(Idioma.instancia.preguntar(server));
 
     await SesionGuardada.guardar(
       token: '$token',
@@ -194,9 +200,12 @@ class LoginController implements LoginBaseController {
     // barra abriría sin ellas.
     await ContextoAcademico.instancia.recordarSenasDelColegio();
 
+    await Idioma.instancia.recordar();
+
     final vale = await _tokenSigueValiendo();
     if (vale) {
       _contarSesion();
+      unawaited(Idioma.instancia.preguntar(Server()));
       // Sin esperarla: las imágenes se repintan solas cuando llega.
       unawaited(CredencialDeImagen.instancia.asegurar());
       // Repasar las suscripciones en cada arranque, pero **sin forzar** la
@@ -280,6 +289,7 @@ class LoginController implements LoginBaseController {
     VersionMinima.limpiar();
     ContextoAcademico.instancia.limpiar();
     HorarioDeHoy.instancia.limpiar();
+    Idioma.instancia.limpiar();
     // La elección abierta de quien se va, y la marca de que ya se le avisó. Las
     // dos son de esta sesión: en una tablet compartida, dejarlas puestas le
     // ofrecería votar a la siguiente persona una elección que no es la suya.
@@ -412,6 +422,7 @@ class LoginController implements LoginBaseController {
     // tenía el anterior.
     ContextoAcademico.instancia.limpiar();
     HorarioDeHoy.instancia.limpiar();
+    Idioma.instancia.limpiar();
     // Y el muro guardado, por lo mismo y con más motivo: lleva dentro los
     // nombres y las fotos de los acudidos de quien se va.
     MuroEnMemoria.instancia.limpiar();

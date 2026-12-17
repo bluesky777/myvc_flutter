@@ -4,6 +4,7 @@ import 'package:myvc_flutter/Screens/ResultadosVotacionScreen.dart';
 import 'package:myvc_flutter/Utils/EstiloVotaciones.dart';
 import 'package:myvc_flutter/Utils/FechaServidor.dart';
 import 'package:myvc_flutter/Utils/PaletaEstaciones.dart';
+import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 
 /// **Pantalla 5** · «Ya votaste»: la constancia, y lo que la app NO puede decir.
 ///
@@ -61,7 +62,7 @@ class YaVotasteScreen extends StatelessWidget {
         backgroundColor: Colors.white,
         foregroundColor: EstiloVotaciones.tinta,
         elevation: 0,
-        title: const Text('Ya votaste'),
+        title: const TituloPantalla.sencillo('Ya votaste'),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 28),

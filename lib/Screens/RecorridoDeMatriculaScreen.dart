@@ -121,6 +121,7 @@ class _RecorridoDeMatriculaScreenState
       appBar: AppBar(
         title: TituloPantalla(
           titulo: widget.nombre,
+          esDato: true,
           subtitulo: widget.grupo,
           conFlecha: true,
         ),

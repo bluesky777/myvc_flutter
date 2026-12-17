@@ -6,6 +6,7 @@ import 'package:myvc_flutter/Screens/AsistenciaClaseScreen.dart';
 import 'package:myvc_flutter/Utils/ContextoAcademico.dart';
 import 'package:myvc_flutter/Widgets/AvatarPersona.dart';
 import 'package:myvc_flutter/Widgets/HojaDetalleNota.dart';
+import 'package:myvc_flutter/Widgets/PalabraBilingue.dart';
 import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 import 'package:myvc_flutter/constantes.dart';
 import 'package:myvc_flutter/Utils/Analitica.dart';
@@ -305,18 +306,18 @@ class PlanillaScreenState extends State<PlanillaScreen> {
     final salir = await showDialog<bool>(
       context: context,
       builder: (contexto) => AlertDialog(
-        title: const Text('Quedan notas sin guardar'),
+        title: const TextoBilingue('Quedan notas sin guardar'),
         content: Text(
           'Tienes $_cuantasPendientes notas escritas que no se han guardado.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(contexto).pop(false),
-            child: const Text('Seguir aquí'),
+            child: const TextoBilingue('Seguir aquí'),
           ),
           TextButton(
             onPressed: () => Navigator.of(contexto).pop(true),
-            child: const Text('Salir sin guardar'),
+            child: const TextoBilingue('Salir sin guardar'),
           ),
         ],
       ),
@@ -390,6 +391,7 @@ class PlanillaScreenState extends State<PlanillaScreen> {
                     ' · ${widget.libro.asignatura.materia}',
                 subtitulo: '$numero. ${widget.subunidad.definicion}'
                     ' (${porcentajeEscrito(widget.subunidad.porcentaje)})',
+                esDato: true,
               ),
             ),
       body: Column(
@@ -462,7 +464,7 @@ class PlanillaScreenState extends State<PlanillaScreen> {
       padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
       child: Row(
         children: [
-          const Text('A todos:', style: TextStyle(fontSize: 13)),
+          const TextoBilingue('A todos', sufijo: ':', estilo: TextStyle(fontSize: 13)),
           const SizedBox(width: 10),
           SizedBox(
             width: 70,
@@ -481,7 +483,7 @@ class PlanillaScreenState extends State<PlanillaScreen> {
           const SizedBox(width: 10),
           TextButton(
             onPressed: guardando ? null : _aplicarATodos,
-            child: const Text('Aplicar'),
+            child: const TextoBilingue('Aplicar'),
           ),
         ],
       ),
@@ -667,13 +669,13 @@ class PlanillaScreenState extends State<PlanillaScreen> {
         child: Row(
           children: [
             Expanded(
-              child: Text(
+              child: TextoBilingue(
                 guardando
                     ? 'Guardando $_hechas de $pendientes…'
                     : pendientes == 0
                         ? 'Todo guardado'
                         : '$pendientes sin guardar',
-                style: TextStyle(
+                estilo: TextStyle(
                   fontSize: 13,
                   color: pendientes == 0 ? Colors.black54 : Colors.black87,
                   fontWeight:
@@ -683,7 +685,7 @@ class PlanillaScreenState extends State<PlanillaScreen> {
             ),
             FilledButton(
               onPressed: guardando || pendientes == 0 ? null : _guardar,
-              child: Text(_fallidas.isEmpty ? 'Guardar' : 'Reintentar'),
+              child: TextoBilingue(_fallidas.isEmpty ? 'Guardar' : 'Reintentar'),
             ),
           ],
         ),

@@ -195,6 +195,7 @@ class _FichaDeEstacionScreenState extends State<FichaDeEstacionScreen> {
       appBar: AppBar(
         title: TituloPantalla(
           titulo: widget.persona.nombreCompleto,
+          esDato: true,
           subtitulo:
               'Estación ${widget.estacion.nro} · ${widget.estacion.nombre}',
           conFlecha: true,

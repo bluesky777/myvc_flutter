@@ -9,6 +9,7 @@ import 'package:myvc_flutter/Utils/Analitica.dart';
 import 'package:myvc_flutter/Utils/Avisos.dart';
 import 'package:myvc_flutter/Utils/EstiloCartera.dart';
 import 'package:myvc_flutter/Widgets/AvatarPersona.dart';
+import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 
 /// El estado de cuenta de la familia con la tesorería, **sólo para leer**.
 ///
@@ -89,7 +90,7 @@ class _MiCuentaScreenState extends State<MiCuentaScreen> {
           foregroundColor: Colors.white,
           elevation: 0,
           scrolledUnderElevation: 0,
-          title: const Text('Mi cuenta'),
+          title: const TituloPantalla.sencillo('Mi cuenta'),
           leading: IconButton(
             icon: const Icon(Icons.menu),
             onPressed: () => _drawerController.toggle?.call(),

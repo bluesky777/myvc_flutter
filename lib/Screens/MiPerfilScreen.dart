@@ -11,6 +11,8 @@ import 'package:myvc_flutter/Utils/Interruptores.dart';
 import 'package:myvc_flutter/Widgets/AvatarPersona.dart';
 import 'package:myvc_flutter/Widgets/ImagenDelColegio.dart';
 import 'package:myvc_flutter/Widgets/PizarraDeFirma.dart';
+import 'package:myvc_flutter/Widgets/SelectorDeIdioma.dart';
+import 'package:myvc_flutter/Widgets/TituloPantalla.dart';
 
 /// La cuenta de quien entró: su foto, su contraseña y, si es titular, la firma
 /// que sale en los boletines de su grupo.
@@ -266,7 +268,7 @@ class _MiPerfilScreenState extends State<MiPerfilScreen> {
       pantalla: Scaffold(
         backgroundColor: const Color(0xFFF4F5F7),
         appBar: AppBar(
-          title: const Text('Mi perfil'),
+          title: const TituloPantalla.sencillo('Mi perfil'),
           leading: IconButton(
             icon: const Icon(Icons.menu),
             onPressed: () => _drawerController.toggle!(),
@@ -288,6 +290,7 @@ class _MiPerfilScreenState extends State<MiPerfilScreen> {
                   onTap: _cambiarContrasena,
                 ),
               ),
+              _tarjeta(child: SelectorDeIdioma(servidor: _server)),
               if (_veFirma) _seccionFirma(),
               const SizedBox(height: 24),
             ],
@@ -710,7 +713,7 @@ class _DibujarFirmaScreenState extends State<_DibujarFirmaScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Dibuja tu firma')),
+      appBar: AppBar(title: const TituloPantalla.sencillo('Dibuja tu firma')),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),

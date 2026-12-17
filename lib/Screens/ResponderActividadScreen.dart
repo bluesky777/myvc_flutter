@@ -10,6 +10,7 @@ import 'package:myvc_flutter/Utils/ElegirParaActividad.dart';
 import 'package:myvc_flutter/Utils/EstiloActividades.dart';
 import 'package:myvc_flutter/Utils/RecorridoActividad.dart';
 import 'package:myvc_flutter/Widgets/CampoDePregunta.dart';
+import 'package:myvc_flutter/Widgets/PalabraBilingue.dart';
 
 /// Responder una encuesta o un cuestionario, **una pregunta por pantalla**.
 ///
@@ -352,8 +353,8 @@ class _ResponderActividadScreenState extends State<ResponderActividadScreen> {
                           borderRadius: BorderRadius.circular(16)),
                     ),
                     onPressed: _enviando ? null : _atras,
-                    child: const Text('Atrás',
-                        style: TextStyle(fontWeight: FontWeight.w600)),
+                    child: const TextoBilingue('Atrás',
+                        estilo: TextStyle(fontWeight: FontWeight.w600)),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -368,7 +369,7 @@ class _ResponderActividadScreenState extends State<ResponderActividadScreen> {
                           height: 22,
                           child: CircularProgressIndicator(
                               strokeWidth: 2.5, color: Colors.white))
-                      : Text(_enPortada
+                      : TextoBilingue(_enPortada
                           ? 'Empezar'
                           : ultima
                               ? 'Enviar'
@@ -553,13 +554,13 @@ class _ResponderActividadScreenState extends State<ResponderActividadScreen> {
                       builder: (_) =>
                           MisRespuestasActividadScreen(fila: widget.fila)),
                 ),
-                child: const Text('Ver mis respuestas'),
+                child: const TextoBilingue('Ver mis respuestas'),
               ),
               const SizedBox(height: 6),
               FilledButton(
                 style: EstiloActividades.botonPrincipal(),
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Volver a actividades'),
+                child: const TextoBilingue('Volver a actividades'),
               ),
             ],
           ),
@@ -610,7 +611,7 @@ class _ResponderActividadScreenState extends State<ResponderActividadScreen> {
                             builder: (_) => MisRespuestasActividadScreen(
                                 fila: widget.fila)),
                       ),
-                      child: const Text('Ver mis respuestas'),
+                      child: const TextoBilingue('Ver mis respuestas'),
                     ),
                   ],
                 ],
