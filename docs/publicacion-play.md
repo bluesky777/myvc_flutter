@@ -801,6 +801,17 @@ mismo envío:
 - **Fuera de Play, el mismo día**: `docs/privacidad.html` a
   `https://micolevirtual.com/privacidad.html`, a mano.
 
+### `1.5.0 (13)`, enviada el 18 dic 2026
+
+Producción, lanzamiento completo; Seguridad de los datos sin cambios (lo nuevo —quien recoge con
+nombre, documento y celular; el diario de Mi día— ya cae en *Nombre*, *Número de teléfono*, *Otra
+información* e *Información sanitaria*). Bundle de 87 MB firmado con `BF:BC:95…`; Play dice
+**29,7 MB** para instalar (+14,2 MB) y 17,3 MB para actualizar, y avisa del aumento: son las voces de
+«Primeras palabras» (`assets/bilingue`). **El `.aab` lo sube Joseth a mano**: la extensión de Chrome
+sólo sube hasta 10 MB. Notas en `es-419`: «Mi día: la familia ve cómo le fue al niño en el jardín.
+Recogida con código propio y salida en portería. Portafolio del alumno. Primeras palabras: frases en
+inglés con su voz en Mi día, recogida, actividades y planillas.»
+
 ### `1.4.0 (10)`, enviada el 30 oct 2026
 
 **Aprobada y disponible en Google Play el 30 oct**, el mismo día del envío; lanzamiento completo en 9 países. Al pulsar *Enviar*, la sección pasa a
