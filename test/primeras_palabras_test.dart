@@ -257,16 +257,20 @@ void main() {
     });
   });
 
-  test('cada palabra con voz tiene sus dos archivos en la app', () {
+  // Desde la 1.5.1 las voces no van en la app: se bajan de `<colegio>/up2/bilingue/`, que publica
+  // el front (`myvc_front/app2/public/bilingue`). Se miran allí si ese repo está al lado; si no, la
+  // prueba se salta en vez de dar un verde que no comprobó nada.
+  final vocesDeLaWeb = Directory('../myvc_front/app2/public/bilingue');
+  test('cada palabra con voz tiene sus dos archivos en la web, de donde la baja la app', () {
     final palabras =
         Idioma.leerGlosario(File(Idioma.rutaDelGlosario).readAsStringSync());
     expect(palabras['Notas']!.ingles, 'Grades');
 
     for (final p in palabras.values.where((p) => p.suena)) {
       for (final ruta in ['en/${p.vozEnIngles}', 'es/${p.vozEnEspanol}']) {
-        expect(File('assets/bilingue/$ruta.mp3').existsSync(), isTrue,
+        expect(File('${vocesDeLaWeb.path}/$ruta.mp3').existsSync(), isTrue,
             reason: ruta);
       }
     }
-  });
+  }, skip: vocesDeLaWeb.existsSync() ? false : 'sin myvc_front al lado');
 }

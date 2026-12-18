@@ -5,7 +5,7 @@ description: App para MiColeVirtual
 # pub.dev using `pub publish`. This is preferred for private packages.
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
-version: 1.5.0+13
+version: 1.5.1+14
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -50,7 +50,7 @@ dependencies:
   device_info_plus: ^13.2.0
   webview_flutter: ^4.14.1
   flutter_tts: ^4.2.5
-  # Las voces grabadas de «Primeras palabras» (assets/bilingue). No just_audio: en Android trae
+  # Las voces grabadas de «Primeras palabras» (se bajan del colegio, ver VozBilingue). No just_audio: en Android trae
   # ExoPlayer entero, y éste usa el reproductor del sistema. Ver VozBilingue.
   audioplayers: ^6.8.1
   # Portería (9 oct 2026): leer el carné con la cámara. Joseth revirtió ese día la decisión del
@@ -92,8 +92,6 @@ flutter:
     - assets/images/
     - assets/retos/
     - assets/bilingue/
-    - assets/bilingue/en/
-    - assets/bilingue/es/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
