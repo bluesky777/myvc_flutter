@@ -801,7 +801,20 @@ mismo envío:
 - **Fuera de Play, el mismo día**: `docs/privacidad.html` a
   `https://micolevirtual.com/privacidad.html`, a mano.
 
+### `1.5.1 (14)`, enviada el 18 dic 2026
+
+Producción, lanzamiento completo, encima de la 13 (**aprobada y publicada el mismo 18 dic**). Sólo
+quita las voces del paquete: `VozBilingue` las baja de `<colegio>/up2/bilingue/{en,es}/` la primera
+vez y las guarda en `getApplicationSupportDirectory()` (`ae98f70`). Play dice **15,7 MB** para
+instalar (−14 MB frente a la 13) y 1,78 MB para actualizar. Seguridad de los datos sin cambios. El
+`.aab` (73 MiB) lo subió Joseth a mano. Notas en `es-419`: «App más liviana: las voces en inglés de
+Primeras palabras ya no vienen dentro de la app; se bajan la primera vez que se escuchan y quedan
+guardadas en el teléfono.»
+
 ### `1.5.0 (13)`, enviada el 18 dic 2026
+
+**Aprobada y publicada el 18 dic**, el mismo día.
+
 
 Producción, lanzamiento completo; Seguridad de los datos sin cambios (lo nuevo —quien recoge con
 nombre, documento y celular; el diario de Mi día— ya cae en *Nombre*, *Número de teléfono*, *Otra
